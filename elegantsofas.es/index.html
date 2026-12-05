@@ -6,7 +6,7 @@
 <title>Elegant Sofas | Tienda de sofás y muebles en Benidorm – Próximamente</title>
 <meta name="description" content="Elegant Sofas abre pronto en Benidorm: sofás y muebles de diseño en Finestras, junto a Leroy Merlin y el centro comercial La Marina.">
 <link rel="canonical" href="https://elegantsofas.es/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#1a1a1a">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -15,6 +15,7 @@
 <meta property="og:description" content="Sofás y muebles de diseño en Finestras, junto a Leroy Merlin y La Marina.">
 <meta property="og:url" content="https://elegantsofas.es/">
 <meta property="og:image" content="https://elegantsofas.es/favicon-512.png">
+<link rel="preload" href="fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FurnitureStore","name":"Elegant Sofas","url":"https://elegantsofas.es/","image":"https://elegantsofas.es/favicon-512.png","description":"Tienda de sofás y muebles de diseño en Benidorm. Próxima apertura.","areaServed":"Benidorm","address":{"@type":"PostalAddress","addressLocality":"Benidorm","addressRegion":"Alicante","addressCountry":"ES"}}
@@ -22,30 +23,60 @@
 <style>
 @font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;src:url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2")}
+:root{--ink:#1a1a1a;--cream:#f5f2ec;--greige:#ddd5cf;--rust:#7a4a3c;--serif:"Libre Caslon Text",Georgia,serif}
 *{box-sizing:border-box;margin:0}
-html{background:#000}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;background:#000;color:#fff;font-family:Jost,"Futura","Century Gothic",Arial,sans-serif;text-align:center}
-main{max-width:34rem}
-.logo{font-weight:500;font-size:clamp(2rem,9vw,3.6rem);letter-spacing:.32em;margin-right:-.32em;line-height:1.25;text-transform:uppercase}
-.logo span{display:block}
-.logo .s2{padding-left:.9em}
-.logo .a{display:inline-block;width:.8em;height:.7em;vertical-align:baseline;margin:0 .05em 0 .02em;overflow:visible}
-.line{width:3rem;height:1px;background:#fff;opacity:.5;margin:2.5rem auto}
-h1{font-weight:400;font-size:clamp(.95rem,3.4vw,1.15rem);letter-spacing:.4em;margin-right:-.4em;text-transform:uppercase}
-p{margin-top:1.4rem;font-weight:400;font-size:1.05rem;line-height:1.7;color:#d6d6d6}
-a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
-a:hover,a:focus-visible{border-color:#fff}
-footer{margin-top:3rem;font-size:.8rem;letter-spacing:.2em;color:#8a8a8a;text-transform:uppercase}
+body{font-family:Jost,Futura,"Century Gothic",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:1.05rem}
+.usp{background:#000;color:#fff;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;padding:.75rem 1rem}
+header{background:#000;color:#fff;text-align:center;padding:3.5rem 1.5rem 3.8rem}
+.logo{font-weight:500;font-size:clamp(1.9rem,8vw,3.4rem);letter-spacing:.32em;margin-right:-.32em;line-height:1.25;display:inline-block;text-align:center}
+.logo span{display:block}.logo .s2{padding-left:.9em}
+.logo .a{display:inline-block;width:.8em;height:.7em;margin:0 .05em 0 .02em;overflow:visible}
+.hero{background:var(--rust);color:var(--cream);padding:4.5rem 1.5rem;text-align:center}
+.kicker{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.4rem,8vw,4.2rem);margin:.6rem 0 1.2rem}
+.hero p{max-width:34rem;margin:0 auto 2rem;font-size:1.15rem;opacity:.92}
+.btn{display:inline-block;padding:1rem 2.4rem;border:1px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;font:inherit;cursor:pointer}
+.hero .btn{background:var(--cream);border-color:var(--cream)}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:#fff}
+.hero .btn:hover,.hero .btn:focus-visible{background:transparent;color:var(--cream)}
+.info{background:var(--greige);padding:4rem 1.5rem}
+.grid{max-width:56rem;margin:0 auto;display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .7rem;margin-bottom:.9rem}
+h2{font-size:1.7rem;margin-bottom:.5rem}
+.info p{color:#3b3733}
+a.ul{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:3.5rem 1.5rem 2.5rem}
+footer h2{font-size:1.8rem}
+footer p{color:#cfcac3;margin-bottom:1.6rem}
+footer .btn{border-color:#fff;color:var(--ink);background:#fff}
+footer .btn:hover,footer .btn:focus-visible{background:transparent;color:#fff}
+.copy{margin-top:2.5rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a}
 </style>
 </head>
 <body>
+<div class="usp"><span>Benidorm</span><span>Finestras</span><span>Sofás y muebles de diseño</span></div>
+<header><div class="logo" role="img" aria-label="Elegant Sofas"><span>ELEG<svg class="a" viewBox="0 0 8 7" aria-hidden="true"><path d="M.75 7 4 .55 7.25 7" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>NT</span><span class="s2">SOF<svg class="a" viewBox="0 0 8 7" aria-hidden="true"><path d="M.75 7 4 .55 7.25 7" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>S</span></div></header>
 <main>
-  <div class="logo" role="img" aria-label="Elegant Sofas"><span>ELEG<svg class="a" viewBox="0 0 8 7" aria-hidden="true"><path d="M.75 7 4 .55 7.25 7" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="miter"/></svg>NT</span><span class="s2">SOF<svg class="a" viewBox="0 0 8 7" aria-hidden="true"><path d="M.75 7 4 .55 7.25 7" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="miter"/></svg>S</span></div>
-  <div class="line"></div>
+<section class="hero">
+  <div class="kicker">Nueva tienda</div>
   <h1>Próximamente en Benidorm</h1>
-  <p>Sofás y muebles de diseño en <strong>Finestras</strong>,<br>junto a Leroy Merlin y el centro comercial La Marina.</p>
-  <p><a href="https://www.google.com/maps/search/?api=1&query=Finestras+Benidorm+Leroy+Merlin" rel="noopener">Ver ubicación</a></p>
+  <p>Sofás y muebles de diseño para un hogar elegante. Muy pronto abrimos nuestra tienda en Finestras.</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Finestras+Benidorm+Leroy+Merlin" rel="noopener">Cómo llegar</a>
+</section>
+<section class="info">
+  <div class="grid">
+    <div><span class="tag">Ubicación</span><h2>Finestras, Benidorm</h2><p>Junto a Leroy Merlin y el centro comercial La Marina.</p></div>
+    <div><span class="tag">Tienda online</span><h2>Muy pronto</h2><p>Además de la tienda física, lanzaremos nuestra tienda online con entrega a domicilio.</p></div>
+  </div>
+</section>
 </main>
-<footer>© Elegant Sofas · Benidorm</footer>
+<footer>
+  <h2>Mantente informado</h2>
+  <p>Avísanos y te contamos cuándo abrimos.</p>
+  <a class="btn" href="mailto:info@elegantsofas.es?subject=Avisadme%20de%20la%20apertura">Avisadme de la apertura</a>
+  <div class="copy">© Elegant Sofas · Benidorm</div>
+</footer>
 </body>
 </html>
