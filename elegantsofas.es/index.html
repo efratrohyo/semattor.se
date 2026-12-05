@@ -49,6 +49,21 @@ a.ul{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;pad
 footer{background:#fff;color:var(--ink);text-align:center;padding:3.5rem 1.5rem 2.5rem}
 footer h2{font-size:1.8rem}
 footer p{color:#4a4540;margin-bottom:1.6rem}
+.sec{padding:4.5rem 1.5rem}
+.wrap{max-width:46rem;margin:0 auto}
+.sec h2{font-size:clamp(1.7rem,5vw,2.3rem);margin-bottom:1.2rem}
+.sec p{color:#3b3733;margin-bottom:1.1rem}
+.cards{max-width:56rem;margin:2rem auto 0;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{border:1px solid #e3ddd3;padding:1.6rem}
+.card h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin-bottom:.4rem}
+.card p{margin:0;font-size:.98rem;color:#4a4540}
+.center{text-align:center}
+details{border-bottom:1px solid #e3ddd3;padding:1.1rem 0}
+summary{cursor:pointer;font-family:var(--serif);font-size:1.15rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Jost,sans-serif}
+details[open] summary::after{content:"–"}
+details p{margin:.8rem 0 0}
 .copy{margin-top:2.5rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a}
 </style>
 </head>
@@ -62,10 +77,39 @@ footer p{color:#4a4540;margin-bottom:1.6rem}
   <p>Sofás y muebles de diseño para un hogar elegante. Muy pronto abrimos nuestra tienda en Finestras.</p>
   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Finestras+Benidorm+Leroy+Merlin" rel="noopener">Cómo llegar</a>
 </section>
-<section class="info">
-  <div class="grid">
-    <div><span class="tag">Ubicación</span><h2>Finestras, Benidorm</h2><p>Junto a Leroy Merlin y el centro comercial La Marina.</p></div>
-    <div><span class="tag">Tienda online</span><h2>Muy pronto</h2><p>Además de la tienda física, lanzaremos nuestra tienda online con entrega a domicilio.</p></div>
+<section class="sec">
+  <div class="wrap">
+    <div class="kicker">Sobre nosotros</div>
+    <h2>Un hogar elegante empieza por el sofá</h2>
+    <p>El sofá es el corazón de la casa: ahí se descansa, se recibe a los invitados y se pasan las mejores tardes. En <strong>Elegant Sofas</strong> queremos que elegir uno sea fácil y agradable, con un diseño cuidado, buena calidad y asesoramiento cercano.</p>
+    <p>Estamos preparando nuestra nueva tienda en <strong>Benidorm</strong>, en la zona de Finestras, para que puedas ver, tocar y probar los sofás y los muebles antes de decidir. Muy pronto también podrás comprar desde casa en nuestra tienda online.</p>
+  </div>
+</section>
+<section class="sec" style="background:var(--cream)">
+  <div class="wrap center"><div class="kicker">Qué encontrarás</div><h2>Sofás y muebles para cada espacio</h2><p>Una selección pensada para salones, dormitorios y zonas de estar, en distintos tamaños, formas y acabados.</p></div>
+  <div class="cards">
+    <div class="card"><h3>Sofás</h3><p>Modelos de dos, tres y cuatro plazas para todo tipo de salones.</p></div>
+    <div class="card"><h3>Rinconeras y chaise longue</h3><p>Más espacio para sentarse y descansar en toda la familia.</p></div>
+    <div class="card"><h3>Sofás cama</h3><p>Una solución cómoda para tener una cama extra cuando vienen invitados.</p></div>
+    <div class="card"><h3>Muebles y complementos</h3><p>Mesas de centro, muebles auxiliares y detalles para completar el salón.</p></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="kicker">Visítanos</div>
+    <h2>En Finestras, muy cerca de La Marina</h2>
+    <p>Nuestra tienda estará en la zona de <strong>Finestras, en Benidorm</strong>, junto a Leroy Merlin y el centro comercial La Marina. Ideal para venir con calma y elegir sin prisas.</p>
+    <p><a class="ul" href="https://www.google.com/maps/search/?api=1&query=Finestras+Benidorm+Leroy+Merlin" rel="noopener">Ver en Google Maps</a></p>
+  </div>
+</section>
+<section class="sec" style="background:var(--cream)">
+  <div class="wrap">
+    <div class="kicker">Preguntas frecuentes</div>
+    <h2>Lo que más nos preguntan</h2>
+    <details><summary>¿Cuándo abre la tienda?</summary><p>Muy pronto. Anunciaremos la fecha de apertura aquí y en nuestras redes sociales.</p></details>
+    <details><summary>¿Dónde está la tienda?</summary><p>En Benidorm, en la zona de Finestras, junto a Leroy Merlin y el centro comercial La Marina.</p></details>
+    <details><summary>¿Habrá tienda online?</summary><p>Sí. Además de la tienda física, lanzaremos nuestra tienda online para que puedas comprar desde casa.</p></details>
+    <details><summary>¿Cómo puedo estar al día de la apertura?</summary><p>Escríbenos con el botón de más abajo y te avisaremos en cuanto abramos las puertas.</p></details>
   </div>
 </section>
 </main>
