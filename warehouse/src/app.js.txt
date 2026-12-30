@@ -1,18 +1,20 @@
 'use strict';
 /* ---------- language ---------- */
 const T = {
-  sv: { login: 'Logga in', code: 'Din kod', bad: 'Koden stämmer inte. Kontrollera och försök igen.', wait: 'För många försök. Vänta 15 minuter.', fail: 'Något gick fel. Försök igen.', out: 'Logga ut', search: 'Sök namn, typ, färg, storlek eller artikelnr',
-    home: 'Översikt', all: 'Alla produkter', sale: 'Utförsäljning', top: 'Topplista', adm: 'Kunder', kp: 'produkter i lager', kq: 'stycken i lager', ks: 'produkter med minst 40 % rabatt', kt: 'produkttyper i lager',
-    saleh: 'Utförsäljning: högst rabatt', toph: 'Mest sålda just nu', typeh: 'Produkter per typ', see: 'Visa alla', st: 'Lagersaldo uppdaterat', stno: 'Lagersaldo saknas just nu', old: 'Saldot är inte direktuppdaterat.',
-    type: 'Alla typer', stock: 'Endast i lager', disc: 'Alla rabatter', min: 'Minst', sort: 'Sortering', rel: 'Bäst träff', s_top: 'Mest sålda', s_disc: 'Högst rabatt', s_qty: 'Mest i lager', s_new: 'Nyast', s_name: 'Namn A–Ö',
-    hits: 'produkter', none: 'Inga produkter matchar.', showall: 'Visa även slutsålda', pcs: 'st i lager', sizes: 'storlekar', zero: 'Slut i lager', size: 'Storlek', art: 'Artikelnr', qty: 'I lager', rab: 'Rabatt', close: 'Stäng', load: 'Laddar…', topsince: 'Försäljning senaste 90 dagarna, per',
-    name: 'Företagsnamn', add: 'Skapa kund', newcode: 'Ny kod', block: 'Spärra', open: 'Öppna', last: 'Senast inloggad', never: 'Aldrig', blocked: 'Spärrad', codefor: 'Kod till', once: 'Kopiera koden nu. Den visas bara en gång.', sure: 'Den gamla koden slutar fungera. Fortsätta?', mycode: 'Byt min adminkod', nolive: 'Direktuppdatering av lagret är inte påslagen: MAGENTO_TOKEN saknas.', empty: 'Inga kunder ännu.', fetching: 'Produkterna hämtas från butiken. Det tar några minuter första gången.' },
-  en: { login: 'Log in', code: 'Your code', bad: 'That code is not right. Check it and try again.', wait: 'Too many attempts. Wait 15 minutes.', fail: 'Something went wrong. Try again.', out: 'Log out', search: 'Search name, type, colour, size or article no.',
-    home: 'Overview', all: 'All products', sale: 'Clearance', top: 'Top sellers', adm: 'Customers', kp: 'products in stock', kq: 'pieces in stock', ks: 'products with 40% off or more', kt: 'product types in stock',
-    saleh: 'Clearance: biggest discounts', toph: 'Selling best right now', typeh: 'Products by type', see: 'See all', st: 'Stock updated', stno: 'Stock is not available right now', old: 'Stock is not updating live.',
-    type: 'All types', stock: 'In stock only', disc: 'Any discount', min: 'At least', sort: 'Sort', rel: 'Best match', s_top: 'Top sellers', s_disc: 'Biggest discount', s_qty: 'Most in stock', s_new: 'Newest', s_name: 'Name A–Z',
-    hits: 'products', none: 'No products match.', showall: 'Show sold out too', pcs: 'in stock', sizes: 'sizes', zero: 'Out of stock', size: 'Size', art: 'Article no.', qty: 'In stock', rab: 'Discount', close: 'Close', load: 'Loading…', topsince: 'Sales over the last 90 days, as of',
-    name: 'Company name', add: 'Create customer', newcode: 'New code', block: 'Block', open: 'Unblock', last: 'Last login', never: 'Never', blocked: 'Blocked', codefor: 'Code for', once: 'Copy the code now. It is shown only once.', sure: 'The old code stops working. Continue?', mycode: 'Change my admin code', nolive: 'Live stock is not switched on: MAGENTO_TOKEN is missing.', empty: 'No customers yet.', fetching: 'Products are being fetched from the shop. The first time takes a few minutes.' },
+  sv: { denied: 'Mejladressen har inte tillgång', deniedt: 'Kontakta Semattor om du ska kunna logga in, eller byt till en annan mejladress.', other: 'Byt mejladress', fail: 'Något gick fel. Försök igen.', out: 'Logga ut', search: 'Sök namn, typ, färg, storlek eller artikelnr', find: 'Hitta en sida…', fav: 'Favoriter', nofav: 'Klicka på ☆ vid en sida för att fästa den här.',
+    g_stock: 'Lager', g_top: 'Topplistor', g_type: 'Produkttyper', g_adm: 'Admin', home: 'Dashboard', all: 'Alla produkter', sku: 'Storlekar och saldo', sale: 'Utförsäljning', top: 'Mest sålda', adm: 'Wholesale',
+    s_home: 'Vad som finns i lager just nu, vad som säljs ut och vad som säljer bäst.', s_all: 'En rad per produkt. Klicka på en rad för alla storlekar.', s_sku: 'En rad per storlek och artikelnummer.', s_sale: 'Produkter i lager med minst 40 % rabatt.', s_top: 'Försäljning senaste 90 dagarna, per', s_adm: 'Företag som får logga in. Cloudflare mejlar en engångskod vid inloggning, och en ny efter 7 dagar.',
+    k_p: 'Produkter i lager', k_q: 'Stycken i lager', k_s: 'Minst 40 % rabatt', k_l: 'Snart slut', of: 'av', inrange: 'i sortimentet', persku: 'storlekar i lager', kf_s: 'produkter att sälja ut', kf_l: 'produkter med färre än 5 st', pertype: 'per typ', w_new: 'Nyast i lager', w_qty: 'Mest i lager', see: 'Öppna →',
+    live: 'Uppdaterat', stno: 'Lagersaldo saknas', type: 'Typ', every: 'Alla', stock: 'Endast i lager', disc: 'Rabatt', min: 'minst', rows: 'rader', perpage: 'Rader per sida', ofn: 'av', table: 'Tabell', pics: 'Bilder', d_compact: 'Kompakt', d_normal: 'Normal', d_large: 'Stor', cols: 'Kolumner', reset: 'Återställ', cancel: 'Avbryt', apply: 'Använd', clear: 'Rensa', has: 'Innehåller…', from: 'Från', to: 'Till', filt: 'Filtrera', up: 'Flytta upp', down: 'Flytta ned',
+    c_img: 'Bild', c_name: 'Produkt', c_type: 'Typ', c_size: 'Storlek', c_sku: 'Artikelnr', c_qty: 'I lager', c_off: 'Rabatt', c_rank: 'Topplats', c_created: 'Tillagd', total: 'Totalt', none: 'Inga produkter matchar filtren.', showall: 'Visa även slutsålda', sizes: 'storlekar', pcs: 'st', zero: 'Slut', close: 'Stäng', load: 'Laddar…', fetching: 'Produkterna hämtas från butiken. Det tar några minuter första gången.',
+    name: 'Företag', email: 'E-post', add: 'Lägg till företag', block: 'Spärra', open: 'Öppna', delete: 'Ta bort', since: 'Tillagd', last: 'Senast inne', never: 'Aldrig', blocked: 'Spärrad', active: 'Aktiv', stat: 'Status', sure: 'kan inte längre logga in. Ta bort?', added: 'kan nu logga in på', exists: 'Den mejladressen finns redan.', badmail: 'Kontrollera företagsnamn och mejladress.', nolive: 'Lagersaldot hämtas inte: nyckeln MAGENTO_TOKEN saknas i Cloudflare.', empty: 'Inga företag ännu.' },
+  en: { denied: 'This email address has no access', deniedt: 'Contact Semattor if you should be able to log in, or switch to another email address.', other: 'Use another address', fail: 'Something went wrong. Try again.', out: 'Log out', search: 'Search name, type, colour, size or article no.', find: 'Find a page…', fav: 'Favourites', nofav: 'Click ☆ next to a page to pin it here.',
+    g_stock: 'Stock', g_top: 'Top lists', g_type: 'Product types', g_adm: 'Admin', home: 'Dashboard', all: 'All products', sku: 'Sizes and stock', sale: 'Clearance', top: 'Top sellers', adm: 'Wholesale',
+    s_home: 'What is in stock now, what is on clearance and what sells best.', s_all: 'One row per product. Click a row for all sizes.', s_sku: 'One row per size and article number.', s_sale: 'Products in stock with 40% off or more.', s_top: 'Sales over the last 90 days, as of', s_adm: 'Companies that can log in. Cloudflare emails a one-time code at login, and a new one after 7 days.',
+    k_p: 'Products in stock', k_q: 'Pieces in stock', k_s: '40% off or more', k_l: 'Almost gone', of: 'of', inrange: 'in the range', persku: 'sizes in stock', kf_s: 'products to clear', kf_l: 'products with fewer than 5 left', pertype: 'by type', w_new: 'Newest in stock', w_qty: 'Most in stock', see: 'Open →',
+    live: 'Updated', stno: 'No stock data', type: 'Type', every: 'All', stock: 'In stock only', disc: 'Discount', min: 'at least', rows: 'rows', perpage: 'Rows per page', ofn: 'of', table: 'Table', pics: 'Pictures', d_compact: 'Compact', d_normal: 'Normal', d_large: 'Large', cols: 'Edit columns', reset: 'Reset', cancel: 'Cancel', apply: 'Apply', clear: 'Clear', has: 'Contains…', from: 'From', to: 'To', filt: 'Filter', up: 'Move up', down: 'Move down',
+    c_img: 'Image', c_name: 'Product', c_type: 'Type', c_size: 'Size', c_sku: 'Article no.', c_qty: 'In stock', c_off: 'Discount', c_rank: 'Rank', c_created: 'Added', total: 'Total', none: 'No products match the filters.', showall: 'Show sold out too', sizes: 'sizes', pcs: 'pcs', zero: 'Sold out', close: 'Close', load: 'Loading…', fetching: 'Products are being fetched from the shop. The first time takes a few minutes.',
+    name: 'Company', email: 'Email', add: 'Add company', block: 'Block', open: 'Unblock', delete: 'Remove', since: 'Added', last: 'Last seen', never: 'Never', blocked: 'Blocked', active: 'Active', stat: 'Status', sure: 'can no longer log in. Remove?', added: 'can now log in at', exists: 'That email address is already added.', badmail: 'Check the company name and email address.', nolive: 'Stock is not being fetched: the key MAGENTO_TOKEN is missing in Cloudflare.', empty: 'No companies yet.' },
 };
 const TYPES_EN = { Ullmatta: 'Wool rug', Ryamatta: 'Shaggy rug', Wiltonmatta: 'Wilton rug', 'Inne-/Utomhusmatta': 'Indoor/outdoor rug', Barnmatta: "Children's rug", Jutematta: 'Jute rug', Badrumsmatta: 'Bath mat', 'Dörrmatta': 'Doormat', 'Pälsmatta': 'Faux fur rug', 'Tvättbar Pälsmatta': 'Washable faux fur rug', 'Tvättbar Barnmatta': "Washable children's rug", 'Maskinvävd Wiltonmatta': 'Machine-woven Wilton rug', Bomullsmatta: 'Cotton rug', 'Tvättbar Bomullsmatta': 'Washable cotton rug', 'Gummerad Matta': 'Rubber-backed rug', Trasmatta: 'Rag rug', Chenillematta: 'Chenille rug', 'Tvättbar Matta': 'Washable rug', 'Barnmatta Mjuk Päls-look': "Children's soft fur-look rug", 'Tvättbar Ryamatta': 'Washable shaggy rug', 'Tvättbar Mjuk Ryamatta': 'Washable soft shaggy rug', 'Mjuk Ryamatta': 'Soft shaggy rug', 'Mjuk Päls-look Matta': 'Soft fur-look rug', Viskosmatta: 'Viscose rug', Plastmatta: 'Plastic rug', 'Modern Matta': 'Modern rug', 'Klassisk Matta': 'Classic rug', 'Patchwork Matta': 'Patchwork rug', 'Ullmatta-look': 'Wool-look rug', Konstsilkesmatta: 'Art silk rug', Kohud: 'Cowhide', Spegel: 'Mirror', 'Tuftad Matta': 'Tufted rug', Sittpuff: 'Pouf', 'Rengöringsmedel': 'Cleaning product', 'Pläd': 'Throw', Halkskydd: 'Anti-slip underlay' };
 let lang = 'sv';
@@ -25,9 +27,10 @@ const $ = s => document.querySelector(s);
 const app = $('#app'), dlg = $('#dlg');
 
 async function api(path, body) {
-  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const r = await fetch(path, { headers: { 'content-type': 'application/json', 'x-requested-with': 'XMLHttpRequest' }, ...(body && { method: 'POST', body: JSON.stringify(body) }) });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) { if (r.status === 401 && path !== '/api/login' && me) { me = null; dlg.close(); loginView(); } throw Object.assign(new Error(d.error || 'server'), { status: r.status }); }
+  if (r.status === 401) { location.reload(); await new Promise(() => {}); } // the 7 days are over: Cloudflare asks for a new code
+  if (!r.ok) { if (r.status === 403) denied(); throw Object.assign(new Error(d.error || 'server'), { status: r.status }); }
   return d;
 }
 
@@ -86,13 +89,14 @@ function build() {
       const qty = S.qty[sku] || 0;
       p.qty += qty; p.rank = Math.min(p.rank, rank.get(vid) || 1e9);
       if (qty && off > p.off) p.off = off;
-      return { sku, size, off, qty, words: [...words(size), fold(sku), ...fold(size).split(/[^0-9]+/).filter(Boolean)] };
+      return { sku, size, off, qty, rank: rank.get(vid) || 1e9, words: [...words(size), fold(sku), ...fold(size).split(/[^0-9]+/).filter(Boolean)] };
     });
     if (!p.qty) p.off = Math.max(...p.v.map(v => v.off));
     p.words.forEach(w => vocab.add(w)); DB.byId.set(id, p);
     return p;
   });
   DB.vocab = [...vocab];
+  DB.products.filter(p => p.rank < 1e9).sort((a, b) => a.rank - b.rank).forEach((p, i) => { p.rank = i + 1; });
   // The same article can belong to two products (for example two shapes): count its pieces once.
   DB.pieces = 0;
   for (const p of DB.products) for (const v of p.v) if (v.qty && !seen.has(v.sku)) { seen.add(v.sku); DB.pieces += v.qty; }
@@ -108,97 +112,170 @@ async function load(first) {
 
 /* ---------- views ---------- */
 const typeName = s => (lang === 'en' && TYPES_EN[s]) || s;
-const state = { view: 'home', q: '', type: '', stock: true, disc: 0, sort: '', n: 48 };
-const stockText = q => q ? `<span class="q${q < 5 ? ' low' : ''}">${num(q)} ${t('pcs')}</span>` : `<span class="q no">${t('zero')}</span>`;
-function card(p, sizes) {
-  const v = sizes || p.v, qty = v.reduce((a, x) => a + x.qty, 0), off = sizes ? Math.max(...v.map(x => x.off)) : p.off;
-  return `<button class="card" data-id="${p.id}"><span class="pic">${p.img ? `<img loading="lazy" decoding="async" alt="" src="${esc(C.media + p.img)}">` : ''}${off ? `<span class="off">−${off} %</span>` : ''}${p.rank <= 100 ? `<span class="top">Top 100</span>` : ''}</span>
-<span class="txt"><b>${esc(p.name)}</b><small>${esc([typeName(p.type), sizes ? v.slice(0, 2).map(x => x.size).join(', ') : v.length > 1 ? v.length + ' ' + t('sizes') : v[0].size].filter(Boolean).join(' · '))}</small>${stockText(qty)}</span></button>`;
-}
-const sorts = {
-  top: (a, b) => a.p.rank - b.p.rank || b.p.qty - a.p.qty, disc: (a, b) => b.p.off - a.p.off || b.p.qty - a.p.qty,
-  qty: (a, b) => b.p.qty - a.p.qty, new: (a, b) => b.p.created.localeCompare(a.p.created), name: (a, b) => a.p.name.localeCompare(b.p.name, 'sv'),
-  rel: (a, b) => b.score - a.score || (b.p.qty > 0) - (a.p.qty > 0) || a.p.rank - b.p.rank || b.p.qty - a.p.qty,
+const ico = d => `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="${d}"/></svg>`;
+const I = { brand: ico('M2 4h12M2 8h12M2 12h12M4 2v12M8 2v12M12 2v12'), down: ico('M4 6l4 4 4-4'), find: ico('M7 2.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM10.5 10.5L14 14'), funnel: ico('M2 3h12L9.5 8.5V13l-3-1.5v-3z'), cols: ico('M2 3h12v10H2zM6 3v10M10 3v10') };
+const VIEWS = {
+  home: {}, all: { sort: ['rank', 1] }, sku: { sort: ['qty', -1], sku: true },
+  sale: { sort: ['off', -1], f: { off: { min: 40 } } }, top: { sort: ['rank', 1], f: { rank: { max: 1e6 } } }, adm: {},
 };
-function results() {
-  let r = search(state.q) || DB.products.map(p => ({ p, score: 0, sizes: null }));
-  if (state.type) r = r.filter(x => x.p.type === state.type);
-  if (state.stock) r = r.filter(x => (x.sizes ? x.sizes.some(v => v.qty) : x.p.qty));
-  if (state.disc) r = r.filter(x => x.p.off >= state.disc);
-  if (state.view === 'top') r = r.filter(x => x.p.rank < 1e9);
-  return r.sort(sorts[state.sort || (state.q ? 'rel' : state.view === 'sale' ? 'disc' : 'top')]);
-}
+const NUM = ['qty', 'off', 'rank'];
+const COLS = sku => sku ? ['img', 'name', 'size', 'sku', 'type', 'qty', 'off', 'rank', 'created'] : ['img', 'name', 'type', 'size', 'qty', 'off', 'rank', 'created'];
+const state = { view: 'home', q: '', stock: true, f: {}, sort: null, page: 0, metric: 'p' };
+// Each browser remembers its own look: columns, widths, density, rows per page, favourites.
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('sw-' + k)); localStorage.setItem('sw-' + k, JSON.stringify(v)); } catch { return null; } };
+const pref = () => ({ cols: COLS(VIEWS[state.view].sku).filter(c => c !== 'created'), w: {}, dens: 'normal', per: 50, mode: innerWidth < 760 ? 'pics' : 'table', ...store('v-' + (VIEWS[state.view].sku ? 'sku' : 'prod')) });
+const setPref = o => { store('v-' + (VIEWS[state.view].sku ? 'sku' : 'prod'), { ...pref(), ...o }); body(); };
+const img = (p, c = 'sw-th') => p.img ? `<img class="${c}" loading="lazy" decoding="async" alt="" src="${esc(C.media + p.img)}">` : `<i class="${c}"></i>`;
+const qtyPill = q => `<span class="sw-p ${q >= 5 ? 'g' : q ? 'l' : ''}">${q ? num(q) + ' ' + t('pcs') : t('zero')}</span>`;
+const offPill = o => o ? `<span class="sw-p b">−${o} %</span>` : '';
+const oneType = () => state.view === 'all' && state.f.type?.vals?.length === 1 ? state.f.type.vals[0] : null;
 const typeCounts = () => { const m = {}; for (const p of DB.products) if (p.qty) m[p.type] = (m[p.type] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
-const status = () => { const old = Date.now() - DB.at > 36e5; return (DB.products.length ? '' : `<p class="st old">${t('fetching')}</p>`) + `<p class="st${old ? ' old' : ''}">${DB.at ? `${t('st')} ${when(DB.at)}. ${old ? t('old') : ''}` : t('stno')}</p>`; };
 
-function shell() {
+function rows() {
+  const sku = VIEWS[state.view].sku, seen = new Set(), found = search(state.q) || DB.products.map(p => ({ p, score: 0, sizes: null }));
+  let r = [];
+  for (const { p, score, sizes } of found) {
+    const base = { p, score, name: p.name, type: p.type, created: p.created };
+    if (sku) for (const v of sizes || p.v) { if (!seen.has(v.sku)) { seen.add(v.sku); r.push({ ...base, size: v.size, sku: v.sku, qty: v.qty, off: v.off, rank: v.rank }); } }
+    else r.push({ ...base, sizes, n: p.v.length, size: sizes ? sizes.map(v => v.size).join(', ') : p.v.length > 1 ? p.v.length + ' ' + t('sizes') : p.v[0].size, qty: sizes ? sizes.reduce((a, v) => a + v.qty, 0) : p.qty, off: sizes ? Math.max(...sizes.map(v => v.off)) : p.off, rank: p.rank });
+  }
+  if (state.stock) r = r.filter(x => x.qty);
+  for (const [k, f] of Object.entries(state.f)) {
+    if (f.vals) r = r.filter(x => f.vals.includes(x[k]));
+    if (f.has) r = r.filter(x => fold((k === 'type' ? typeName(x.type) : x[k]) + (k === 'size' && !sku ? ' ' + x.p.v.map(v => v.size).join(' ') : '')).includes(fold(f.has)));
+    if (f.min != null) r = r.filter(x => x[k] >= f.min);
+    if (f.max != null) r = r.filter(x => x[k] <= f.max);
+  }
+  const [k, d] = state.sort || (state.q ? ['score', -1] : VIEWS[state.view].sort);
+  const key = x => k === 'size' && !sku ? x.n : k === 'type' ? typeName(x.type) : x[k];
+  return r.sort((a, b) => { const A = key(a), B = key(b); return (typeof A === 'string' ? A.localeCompare(B, 'sv', { numeric: true }) : A - B) * d || a.p.rank - b.p.rank || b.qty - a.qty; });
+}
+
+/* header with the page switcher */
+function head() {
+  const v = state.view, one = oneType(), old = Date.now() - DB.at > 36e5, favs = store('fav') || [];
+  const item = (id, label, on) => `<span class="sw-item" data-name="${esc(fold(label))}"><button data-go="${esc(id)}"${on ? ' aria-current="page"' : ''}>${esc(label)}</button><button class="star" data-star="${esc(id)}" aria-pressed="${favs.includes(id)}" aria-label="${t('fav')}: ${esc(label)}">${favs.includes(id) ? '★' : '☆'}</button></span>`;
+  const name = id => id.startsWith('type:') ? typeName(id.slice(5)) : t(id), isOn = id => id.startsWith('type:') ? one === id.slice(5) : v === id && !one;
+  const group = (g, ids) => `<div class="sw-g"><div class="sw-lbl">${t(g)}</div>${ids.map(id => item(id, name(id), isOn(id))).join('')}</div>`;
+  const ok = favs.filter(id => id !== 'adm' || me.admin);
   document.documentElement.lang = lang;
-  app.innerHTML = `<header><div class="bar"><span class="brand">Semattor Warehouse</span><input id="q" type="search" autocomplete="off" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(state.q)}">
-<span class="who"><span>${esc(me.name)}</span><button class="lnk" data-act="lang">${lang === 'sv' ? 'English' : 'Svenska'}</button><button class="lnk" data-act="logout">${t('out')}</button></span></div>
-<nav>${['home', 'all', 'sale', 'top', ...(me.admin ? ['adm'] : [])].map(v => `<button data-view="${v}">${t(v)}</button>`).join('')}</nav></header><main id="main"></main>`;
+  app.innerHTML = `<div class="sw"><header class="sw-head"><div><div class="sw-brand">${I.brand}Semattor Warehouse</div>
+<details class="sw-switch"><summary><h1 class="sw-title">${esc(one ? typeName(one) : t(v))}</h1>${I.down}</summary><div class="sw-panel"><input class="sw-in" id="find" type="search" placeholder="${t('find')}" aria-label="${t('find')}">
+<div class="sw-fav"><span class="sw-lbl">★ ${t('fav')}</span>${ok.length ? ok.map(id => item(id, name(id), isOn(id))).join('') : `<small>${t('nofav')}</small>`}</div>
+<div class="sw-cols"><div>${group('g_stock', ['home', 'all', 'sku'])}${group('g_top', ['sale', 'top'])}${me.admin ? group('g_adm', ['adm']) : ''}</div>${[0, 9].map(i => `<div>${i ? '<div class="sw-lbl">&nbsp;</div>' + typeCounts().slice(9, 18).map(([x]) => item('type:' + x, typeName(x), one === x)).join('') : group('g_type', typeCounts().slice(0, 9).map(([x]) => 'type:' + x))}</div>`).join('')}</div></div></details>
+<p class="sw-sub">${t('s_' + v)}${v === 'top' && DB.topAt ? ' ' + when(DB.topAt) + '.' : ''}</p></div>
+<div class="sw-act"><span class="sw-live${old ? ' old' : ''}"><i></i>${DB.at ? t('live') + ' ' + when(DB.at) : t('stno')}</span><span>${esc(me.name)}</span><button class="sw-link" data-act="lang">${lang === 'sv' ? 'English' : 'Svenska'}</button><button class="sw-link" data-act="logout">${t('out')}</button></div></header>
+${DB.products.length || v === 'adm' ? '' : `<p class="sw-err">${t('fetching')}</p>`}<main id="main" class="sw-main"></main></div>`;
 }
-function render() {
-  document.querySelectorAll('nav button').forEach(b => b.dataset.view === state.view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  if (state.view === 'home') home(); else if (state.view === 'adm') adminView(); else list();
-}
+const searchBox = () => `<span class="sw-search">${I.find}<input class="sw-in" id="q" type="search" autocomplete="off" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(state.q)}"></span>`;
+function render() { closePop(); head(); if (state.view === 'home') home(); else if (state.view === 'adm') adminView(); else list(); }
+
+/* dashboard */
+const METRIC = { p: p => p.qty ? 1 : 0, q: p => p.qty, s: p => p.qty && p.off >= 40 ? 1 : 0, l: p => p.qty && p.qty < 5 ? 1 : 0 };
 function home() {
-  const inS = DB.products.filter(p => p.qty), row = (r, n = 6) => `<div class="grid six">${r.slice(0, n).map(x => card(x.p)).join('')}</div>`, w = inS.map(p => ({ p }));
-  const sec = (h, v) => `<div class="sec"><h2>${t(h)}</h2>${v ? `<button class="lnk" data-view="${v}">${t('see')}</button>` : ''}</div>`;
-  const tc = typeCounts();
-  $('#main').innerHTML = status() + `<div class="kpi"><div><b>${num(inS.length)}</b><span>${t('kp')}</span></div><div><b>${num(DB.pieces)}</b><span>${t('kq')}</span></div><div><b>${num(inS.filter(p => p.off >= 40).length)}</b><span>${t('ks')}</span></div><div><b>${tc.length}</b><span>${t('kt')}</span></div></div>`
-    + sec('typeh') + `<div class="types">${tc.map(([k, n]) => `<button data-type="${esc(k)}">${esc(typeName(k))}<i>${n}</i></button>`).join('')}</div>`
-    + sec('saleh', 'sale') + row([...w].filter(x => x.p.off).sort(sorts.disc))
-    + sec('toph', 'top') + row([...w].filter(x => x.p.rank < 1e9).sort(sorts.top));
+  const inS = DB.products.filter(p => p.qty), sum = m => m === 'q' ? DB.pieces : inS.reduce((a, p) => a + METRIC[m](p), 0), skus = new Set(inS.flatMap(p => p.v.filter(v => v.qty).map(v => v.sku))).size;
+  const foot = { p: `${t('of')} ${num(DB.products.length)} ${t('inrange')}`, q: `${num(skus)} ${t('persku')}`, s: t('kf_s'), l: t('kf_l') };
+  const per = {}; for (const p of inS) per[p.type] = (per[p.type] || 0) + METRIC[state.metric](p);
+  const bars = Object.entries(per).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 10), max = bars[0]?.[1] || 1;
+  const wid = (title, go, sort) => `<section class="sw-card"><div class="sw-ch"><h3>${t(title)}</h3><button class="sw-link" data-go="${go}">${t('see')}</button></div><table class="sw-t sw-sm"><tbody>${[...inS].sort(sort).slice(0, 6).map(p => `<tr data-id="${p.id}"><td>${img(p)}</td><td class="nm"><button class="sw-nm">${esc(p.name)}</button></td><td class="n">${offPill(p.off)}</td><td class="n">${qtyPill(p.qty)}</td></tr>`).join('')}</tbody></table></section>`;
+  $('#main').innerHTML = `<div class="sw-bar">${searchBox()}</div>
+<div class="sw-stats">${['p', 'q', 's', 'l'].map(m => `<button class="sw-stat" data-metric="${m}" aria-pressed="${state.metric === m}"><span>${t('k_' + m)}</span><b>${num(sum(m))}</b><small>${foot[m]}</small></button>`).join('')}</div>
+<section class="sw-card sw-chart"><div class="sw-ch"><h3>${t('k_' + state.metric)} ${t('pertype')}</h3></div>${bars.map(([k, n]) => `<button data-go="type:${esc(k)}"><span>${esc(typeName(k))}</span><svg aria-hidden="true"><rect rx="3" height="16" width="${(n / max * 100).toFixed(1)}%"/></svg><b>${num(n)}</b></button>`).join('') || `<p class="sw-empty">${t('none')}</p>`}</section>
+<div class="sw-wid">${wid('sale', 'sale', (a, b) => b.off - a.off || b.qty - a.qty)}${wid('top', 'top', (a, b) => a.rank - b.rank)}${wid('w_new', 'all:created', (a, b) => b.created.localeCompare(a.created))}${wid('w_qty', 'all:qty', (a, b) => b.qty - a.qty)}</div>`;
 }
+
+/* table page */
 function list() {
-  const r = results(), opt = (v, l, cur) => `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(l)}</option>`;
+  const opt = (v, l, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(l)}</option>`, ty = state.f.type?.vals, dm = state.f.off?.min || 0;
   const types = [...new Set(DB.products.map(p => p.type))].sort((a, b) => typeName(a).localeCompare(typeName(b), 'sv'));
-  $('#main').innerHTML = status() + `<div class="flt"><select data-f="type" aria-label="${t('type')}">${opt('', t('type'), state.type)}${types.map(x => opt(x, typeName(x), state.type)).join('')}</select>
-<select data-f="disc" aria-label="${t('rab')}">${opt(0, t('disc'), state.disc)}${[20, 30, 40, 50, 60, 70].map(x => opt(x, `${t('min')} ${x} %`, state.disc)).join('')}</select>
-<select data-f="sort" aria-label="${t('sort')}">${opt('', t('sort'), state.sort)}${(state.q ? ['rel'] : []).concat(['top', 'disc', 'qty', 'new', 'name']).map(x => opt(x, t(x === 'rel' ? 'rel' : 's_' + x), state.sort)).join('')}</select>
-<label><input type="checkbox" data-f="stock"${state.stock ? ' checked' : ''}> ${t('stock')}</label><strong>${num(r.length)} ${t('hits')}</strong></div>`
-    + (state.view === 'top' && DB.topAt ? `<p class="st">${t('topsince')} ${when(DB.topAt)}</p>` : '')
-    + (r.length ? `<div class="grid" id="g"></div><div id="more"></div>` : `<div class="none"><p>${t('none')}</p>${state.stock ? `<button class="btn l" data-act="showall">${t('showall')}</button>` : ''}</div>`);
-  if (!r.length) return;
-  let n = 0; const add = to => { $('#g').insertAdjacentHTML('beforeend', r.slice(n, to).map(x => card(x.p, x.sizes)).join('')); n = Math.min(to, r.length); state.n = n; };
-  add(Math.max(48, state.n));
-  io.disconnect(); more = () => { if (n < r.length) { add(n + 48); return true; } }; io.observe($('#more'));
+  $('#main').innerHTML = `<div class="sw-bar"><label class="sw-ctl">${t('type')}<select data-f="type">${opt('', t('every'), !ty)}${ty?.length > 1 ? opt('*', ty.length + ' ' + t('g_type').toLowerCase(), true) : ''}${types.map(x => opt(x, typeName(x), ty?.length === 1 && ty[0] === x)).join('')}</select></label>
+<label class="sw-ctl">${t('disc')}<select data-f="off">${opt(0, t('every'), !dm)}${[...new Set([20, 30, 40, 50, 60, dm])].filter(Boolean).sort((a, b) => a - b).map(x => opt(x, `${t('min')} ${x} %`, dm === x)).join('')}</select></label>
+<label class="sw-ctl"><input type="checkbox" data-f="stock"${state.stock ? ' checked' : ''}>${t('stock')}</label><span id="chips" class="sw-bar"></span></div>
+<section class="sw-card sw-tc"><div class="sw-tt"><div>${searchBox()}<span id="count"></span><span id="pg"></span></div><div id="tools"></div></div><div id="tbl"></div><div class="sw-foot" id="pg2"></div></section>`;
+  body();
 }
-let more = null;
-const io = new IntersectionObserver(e => { if (e[0].isIntersecting && more?.()) { io.unobserve(e[0].target); io.observe(e[0].target); } }, { rootMargin: '900px' });
-function detail(id) {
-  const p = DB.byId.get(id); if (!p) return;
-  const hits = new Set((state.q && state.view !== 'home' && search(state.q)?.find(x => x.p === p)?.sizes || []).map(v => v.sku));
-  dlg.innerHTML = `<div class="det"><div>${p.img ? `<img alt="${esc(p.name)}" src="${esc(C.media + p.img)}">` : ''}</div><div><header><div><h2>${esc(p.name)}</h2><small>${esc(typeName(p.type))}</small></div><button class="x" data-act="close" aria-label="${t('close')}">×</button></header>
-<div class="tw"><table><thead><tr><th>${t('size')}</th><th>${t('art')}</th><th class="n">${t('rab')}</th><th class="n">${t('qty')}</th></tr></thead><tbody>${p.v.map(v => `<tr class="${hits.has(v.sku) ? 'hit' : ''}${v.qty ? '' : ' zero'}"><td>${esc(v.size || '–')}</td><td>${esc(v.sku)}</td><td class="n">${v.off ? v.off + ' %' : '–'}</td><td class="n">${num(v.qty)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+const cell = {
+  img: x => img(x.p), name: x => `<button class="sw-nm" title="${esc(x.name)}">${esc(x.name)}</button>`, type: x => esc(typeName(x.type)), size: x => esc(x.size || '–'), sku: x => esc(x.sku),
+  qty: x => qtyPill(x.qty), off: x => offPill(x.off) || '–', rank: x => x.rank < 1e9 ? x.rank : '–', created: x => esc(x.created),
+};
+function body() {
+  if (!$('#tbl')) return;
+  const P = pref(), sku = VIEWS[state.view].sku, cols = P.cols.filter(c => COLS(sku).includes(c)), r = rows(), pages = Math.ceil(r.length / P.per) || 1;
+  state.page = Math.min(state.page, pages - 1);
+  const a = state.page * P.per, shown = r.slice(a, a + P.per), [sk, sd] = state.sort || (state.q ? [] : VIEWS[state.view].sort);
+  $('#count').textContent = `${num(r.length)} ${t('rows')}`;
+  const pager = `<span class="sw-pg">${t('perpage')} <select data-per aria-label="${t('perpage')}">${[25, 50, 100, 250].map(n => `<option${n === P.per ? ' selected' : ''}>${n}</option>`).join('')}</select> ${num(r.length ? a + 1 : 0)}–${num(a + shown.length)} ${t('ofn')} ${num(r.length)} <button class="sw-btn ic" data-page="-1" aria-label="‹"${state.page ? '' : ' disabled'}>‹</button><button class="sw-btn ic" data-page="1" aria-label="›"${state.page < pages - 1 ? '' : ' disabled'}>›</button></span>`;
+  $('#pg').innerHTML = pager; $('#pg2').innerHTML = r.length > 10 ? pager : '';
+  const seg = (k, vals, cur, pre = '') => `<span class="sw-seg">${vals.map(v => `<button data-set="${k}:${v}" aria-pressed="${v === cur}">${t(pre + v)}</button>`).join('')}</span>`;
+  $('#tools').innerHTML = seg('mode', ['table', 'pics'], P.mode) + (P.mode === 'table' ? seg('dens', ['compact', 'normal', 'large'], P.dens, 'd_') + `<button class="sw-btn" data-act="cols">${I.cols}${t('cols')}</button>` : '');
+  $('#chips').innerHTML = Object.entries(state.f).filter(([k, f]) => !(k === 'rank' && f.max === 1e6)).map(([k, f]) => `<button class="sw-chip" data-unf="${k}">${t('c_' + k)}: ${esc(f.vals ? f.vals.map(typeName).slice(0, 2).join(', ') + (f.vals.length > 2 ? ' +' + (f.vals.length - 2) : '') : f.has || `${f.min ?? ''} – ${f.max ?? ''}`)} ×</button>`).join('');
+  if (!r.length) { $('#tbl').innerHTML = `<div class="sw-empty"><p>${t('none')}</p>${state.stock ? `<br><button class="sw-btn" data-act="showall">${t('showall')}</button>` : ''}</div>`; return; }
+  if (P.mode === 'pics') {
+    $('#tbl').innerHTML = `<div class="sw-grid">${shown.map(x => `<button class="sw-tile" data-id="${x.p.id}">${img(x.p, '')}${offPill(x.off)}<div><b>${esc(x.name)}</b><small>${esc([typeName(x.type), x.size].filter(Boolean).join(' · '))}</small>${qtyPill(x.qty)}</div></button>`).join('')}</div>`;
+    return;
+  }
+  const once = new Set(), sum = r.reduce((n, x) => n + (sku ? x.qty : (x.sizes || x.p.v).reduce((m, v) => once.has(v.sku) ? m : (once.add(v.sku), m + v.qty), 0)), 0), n = c => NUM.includes(c) ? 'n' : '';
+  const top = $('.sw-wrap')?.scrollLeft || 0;
+  $('#tbl').innerHTML = `<div class="sw-wrap"><table class="sw-t d-${P.dens}"><thead><tr>${cols.map(c => `<th data-c="${c}" class="${n(c)}${sk === c ? ' s' : ''}"${sk === c ? ` aria-sort="${sd > 0 ? 'ascending' : 'descending'}"` : ''}>${c === 'img' ? `<div>${t('c_img')}</div>` : `<button class="so" data-sort="${c}">${t('c_' + c)}${sk === c ? ` <em>${sd > 0 ? '↑' : '↓'}</em>` : ''}</button><button class="sw-fn${state.f[c] ? ' on' : ''}" data-fn="${c}" aria-label="${t('filt')}: ${t('c_' + c)}">${I.funnel}</button>`}<span class="sw-rs" data-rs="${c}"></span></th>`).join('')}</tr></thead>
+<tbody>${shown.map(x => `<tr data-id="${x.p.id}">${cols.map(c => `<td class="${n(c)}">${cell[c](x)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr>${cols.map((c, i) => `<td class="${n(c)}">${i ? c === 'qty' ? num(sum) + ' ' + t('pcs') : '' : t('total')}</td>`).join('')}</tr></tfoot></table></div>`;
+  $('.sw-wrap').scrollLeft = top; widths(P.w);
+}
+function widths(w) {
+  const th = [...document.querySelectorAll('.sw-wrap th')]; if (!th.some(x => w[x.dataset.c])) return;
+  const px = th.map(x => w[x.dataset.c] || x.offsetWidth), tb = $('.sw-wrap table');
+  th.forEach((x, i) => { x.style.width = px[i] + 'px'; }); tb.style.tableLayout = 'fixed'; tb.style.width = px.reduce((a, b) => a + b, 0) + 'px';
+}
+
+/* popovers and dialogs */
+const closePop = () => $('.sw-pop')?.remove();
+function filterPop(c, at) {
+  closePop();
+  const f = state.f[c] || {}, d = document.createElement('form'), b = at.getBoundingClientRect(); d.className = 'sw-pop'; d.id = 'filt'; d.dataset.c = c;
+  d.innerHTML = `<b>${t('c_' + c)}</b>` + (c === 'type' ? `<input class="sw-in" id="vfind" type="search" placeholder="${t('has')}" aria-label="${t('has')}"><div class="sw-list">${typeCounts().map(([x, n]) => `<label data-name="${esc(fold(typeName(x)))}"><input type="checkbox" name="v" value="${esc(x)}"${f.vals?.includes(x) ? ' checked' : ''}>${esc(typeName(x))} <small>${n}</small></label>`).join('')}</div>`
+    : NUM.includes(c) ? `<div class="sw-two"><input class="sw-in" name="min" type="number" placeholder="${t('from')}" aria-label="${t('from')}" value="${f.min ?? ''}"><input class="sw-in" name="max" type="number" placeholder="${t('to')}" aria-label="${t('to')}" value="${f.max === 1e6 ? '' : f.max ?? ''}"></div>`
+    : `<input class="sw-in" name="has" placeholder="${t('has')}" aria-label="${t('has')}" value="${esc(f.has || '')}">`) + `<div class="sw-two"><button type="button" class="sw-btn" data-unf="${c}">${t('clear')}</button><button class="sw-btn pri">${t('apply')}</button></div>`;
+  document.body.append(d);
+  d.style.top = b.bottom + scrollY + 6 + 'px'; d.style.left = Math.max(8, Math.min(b.left, innerWidth - 286)) + 'px';
+  d.querySelector('input').focus();
+}
+function colsDialog(cols = pref().cols) {
+  const sku = VIEWS[state.view].sku, all = [...cols, ...COLS(sku).filter(c => !cols.includes(c))];
+  dlg.innerHTML = `<form class="sw-edit" id="cols"><h2>${t('cols')}</h2><ul>${all.map(c => `<li draggable="true" data-c="${c}"><label><input type="checkbox"${cols.includes(c) ? ' checked' : ''}${c === 'name' ? ' disabled' : ''}>${t('c_' + c)}</label><button type="button" class="sw-btn ic" data-mv="-1" aria-label="${t('up')}">↑</button><button type="button" class="sw-btn ic" data-mv="1" aria-label="${t('down')}">↓</button></li>`).join('')}</ul><div class="sw-two"><button type="button" class="sw-link" data-act="colreset">${t('reset')}</button><span><button type="button" class="sw-btn" data-act="close">${t('cancel')}</button> <button class="sw-btn pri">${t('apply')}</button></span></div></form>`;
   if (!dlg.open) dlg.showModal();
 }
-async function adminView(code) {
-  let d; try { d = await api('/api/admin/customers'); } catch { if (me) $('#main').textContent = t('fail'); return; }
-  if (state.view !== 'adm') return;
-  const errs = [d.sync.cat_err?.v, d.sync.stock_err?.v].filter(Boolean);
-  $('#main').innerHTML = `<h1>${t('adm')}</h1>${d.live ? '' : `<p class="st old">${t('nolive')}</p>`}${errs.map(e => `<p class="st old">${esc(e)}</p>`).join('')}
-${code ? `<div class="code" role="status">${t('codefor')} ${esc(code.name)}<br><strong>${esc(code.code)}</strong><br>${t('once')}</div>` : ''}
-<form class="add" id="add"><input name="name" required maxlength="80" placeholder="${t('name')}" aria-label="${t('name')}"><button class="btn">${t('add')}</button></form>
-${d.customers.length ? `<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('last')}</th><th></th></tr></thead><tbody>${d.customers.map(c => `<tr><td>${esc(c.name)}${c.active ? '' : ` (${t('blocked')})`}</td><td>${c.last_login ? when(c.last_login) : t('never')}</td><td class="n"><button class="lnk" data-cust="${c.id}/code" data-name="${esc(c.name)}">${t('newcode')}</button> <button class="lnk" data-cust="${c.id}/${c.active ? 'block' : 'open'}">${t(c.active ? 'block' : 'open')}</button></td></tr>`).join('')}</tbody></table></div>` : `<p>${t('empty')}</p>`}
-<p><button class="lnk" data-act="mycode">${t('mycode')}</button></p>`;
+function detail(id) {
+  const p = DB.byId.get(id); if (!p) return;
+  const hits = new Set((state.q && search(state.q)?.find(x => x.p === p)?.sizes || []).map(v => v.sku));
+  dlg.innerHTML = `<div class="sw-det">${img(p, '')}<div><div class="sw-ch"><div><h2>${esc(p.name)}</h2><p class="sw-sub">${esc(typeName(p.type))}</p></div><button class="sw-btn ic" data-act="close" aria-label="${t('close')}">×</button></div>
+<div class="sw-scroll"><table class="sw-t"><thead><tr><th>${t('c_size')}</th><th>${t('c_sku')}</th><th class="n">${t('c_off')}</th><th class="n">${t('c_qty')}</th></tr></thead><tbody>${p.v.map(v => `<tr class="${hits.has(v.sku) ? 'hit' : ''}${v.qty ? '' : ' zero'}"><td>${esc(v.size || '–')}</td><td>${esc(v.sku)}</td><td class="n">${offPill(v.off) || '–'}</td><td class="n">${qtyPill(v.qty)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">${t('total')}</td><td class="n">${num(p.qty)} ${t('pcs')}</td></tr></tfoot></table></div></div></div>`;
+  if (!dlg.open) dlg.showModal();
 }
-function loginView(msg = '') {
-  clearInterval(timer); io.disconnect(); C = S = null; DB.products = []; DB.byId.clear();
+
+/* wholesale companies */
+async function adminView(msg, bad) {
+  let d; try { d = await api('/api/admin/customers'); } catch { if (me) $('#main').innerHTML = `<p class="sw-err">${t('fail')}</p>`; return; }
+  if (state.view !== 'adm') return;
+  const old = bad ? [$('#add')?.elements.name.value, $('#add')?.elements.email.value] : [];
+  $('#main').innerHTML = `${[d.live ? '' : t('nolive'), ...d.errors, bad ? msg : ''].filter(Boolean).map(e => `<p class="sw-err" role="alert">${esc(e)}</p>`).join('')}${msg && !bad ? `<p class="sw-ok" role="status">${esc(msg)}</p>` : ''}
+<section class="sw-card sw-tc"><div class="sw-tt"><form class="sw-bar" id="add"><input class="sw-in" name="name" required maxlength="80" placeholder="${t('name')}" aria-label="${t('name')}" value="${esc(old[0])}"><input class="sw-in" name="email" type="email" required maxlength="120" placeholder="${t('email')}" aria-label="${t('email')}" value="${esc(old[1])}"><button class="sw-btn pri">${t('add')}</button></form></div>
+${d.customers.length ? `<div class="sw-scroll"><table class="sw-t"><thead><tr>${['name', 'email', 'stat', 'last', 'since'].map(k => `<th><div>${t(k)}</div></th>`).join('')}<th></th></tr></thead><tbody>${d.customers.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td><span class="sw-p ${c.active ? 'g' : 'b'}">${t(c.active ? 'active' : 'blocked')}</span></td><td>${c.last_seen ? when(c.last_seen) : t('never')}</td><td>${when(c.created_at)}</td><td class="n"><button class="sw-link" data-cust="${c.id}/${c.active ? 'block' : 'open'}">${t(c.active ? 'block' : 'open')}</button> <button class="sw-link" data-cust="${c.id}/delete" data-name="${esc(c.email)}">${t('delete')}</button></td></tr>`).join('')}</tbody></table></div>` : `<p class="sw-empty">${t('empty')}</p>`}</section>`;
+}
+function denied() {
+  clearInterval(timer); closePop(); dlg.close(); me = C = S = null; DB.products = []; DB.byId.clear();
   document.documentElement.lang = lang;
-  app.innerHTML = `<div class="login"><form id="login"><h1>Semattor Warehouse</h1><label for="code">${t('code')}</label><input id="code" name="code" required autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"><p class="err" role="alert">${msg}</p><button class="btn">${t('login')}</button><button type="button" class="lnk" data-act="lang">${lang === 'sv' ? 'English' : 'Svenska'}</button></form></div>`;
-  $('#code').focus();
+  app.innerHTML = `<div class="sw-login"><div class="sw-card"><div class="sw-brand">${I.brand}Semattor Warehouse</div><h1 class="sw-title">${t('denied')}</h1><p>${t('deniedt')}</p><button class="sw-btn pri" data-act="logout">${t('other')}</button><button class="sw-link" data-act="lang">${lang === 'sv' ? 'English' : 'Svenska'}</button></div></div>`;
 }
 async function start() {
-  app.innerHTML = `<div class="login">${t('load')}</div>`;
-  try { me = await api('/api/me'); } catch (e) { return loginView(e.status === 401 ? '' : t('fail')); }
-  try { await load(true); } catch { if (me) loginView(t('fail')); return; }
-  Object.assign(state, { view: 'home', q: '', type: '', stock: true, disc: 0, sort: '', n: 48 });
-  shell(); render();
+  app.innerHTML = `<div class="sw-login">${t('load')}</div>`;
+  try { me = await api('/api/me'); await load(true); } catch (e) { if (e.status !== 403) app.innerHTML = `<div class="sw-login"><p class="sw-err">${t('fail')}</p></div>`; return; }
+  go('home');
   clearInterval(timer);
   const tick = async () => {
     if (document.hidden || !me) return;
-    try { if (await load(false) && state.view !== 'adm') { const y = scrollY; render(); scrollTo(0, y); } } catch {}
+    try {
+      const changed = await load(false), busy = dlg.open || $('.sw-pop') || $('.sw-switch[open]') || document.activeElement?.matches('input,select');
+      if (changed && state.view !== 'adm') { if (busy) body(); else { const y = scrollY; render(); scrollTo(0, y); } }
+    } catch {}
     if (C && !C.products.length) setTimeout(tick, 21e3); // first fill: keep going until the catalogue is there
   };
   timer = setInterval(tick, 60e3);
@@ -206,45 +283,86 @@ async function start() {
 }
 
 /* ---------- events ---------- */
-const go = (view, o = {}) => { Object.assign(state, { view, type: '', disc: 0, sort: '', n: 48 }, o); render(); scrollTo(0, 0); };
+function go(id, q = '') {
+  const [v, x] = id.startsWith('type:') ? ['all', { type: { vals: [id.slice(5)] } }] : [id.split(':')[0]], s = id.startsWith('all:') ? [id.slice(4), -1] : null;
+  Object.assign(state, { view: v, q, stock: true, f: { ...VIEWS[v].f, ...x }, sort: s, page: 0 }); render(); scrollTo(0, 0);
+}
+const setFilter = (c, f) => { if (f) state.f[c] = f; else delete state.f[c]; state.page = 0; closePop(); render(); };
 document.addEventListener('click', async e => {
   if (e.target === dlg) return dlg.close();
-  const b = e.target.closest('button'); if (!b) return;
-  const d = b.dataset;
-  if (d.id) return detail(+d.id);
-  if (d.view) { state.q = ''; $('#q').value = ''; return go(d.view); }
-  if (d.type !== undefined) return go('all', { type: d.type });
-  try {
-    if (d.cust) {
-      if (d.cust.endsWith('/code') && !confirm(t('sure'))) return;
-      const r = await api('/api/admin/customers/' + d.cust, {});
-      return adminView(r.code && { name: d.name, code: r.code });
-    }
-    if (d.act === 'mycode') { if (!confirm(t('sure'))) return; const r = await api('/api/admin/code', {}); return adminView({ name: 'admin', code: r.code }); }
-    if (d.act === 'logout') { await api('/api/logout', {}); me = null; loginView(); }
-  } catch { if (me) alert(t('fail')); }
+  const sw = $('.sw-switch[open]'); if (sw && !sw.contains(e.target)) sw.open = false;
+  const fn = e.target.closest('[data-fn]'); if (!e.target.closest('.sw-pop') && !fn) closePop();
+  const b = e.target.closest('button,[data-id]'); if (!b) return;
+  const d = b.dataset, row = e.target.closest('[data-id]');
+  if (row) return detail(+row.dataset.id);
+  if (fn) return filterPop(fn.dataset.fn, fn);
+  if (d.go) return go(d.go);
+  if (d.star) { const f = store('fav') || []; store('fav', f.includes(d.star) ? f.filter(x => x !== d.star) : [...f, d.star]); render(); $('.sw-switch').open = true; return; }
+  if (d.metric) { state.metric = d.metric; const y = scrollY; home(); return scrollTo(0, y); }
+  if (d.sort) { const cur = state.sort || VIEWS[state.view].sort, first = ['qty', 'off', 'created'].includes(d.sort) ? -1 : 1; state.sort = [d.sort, cur[0] === d.sort ? -cur[1] : first]; state.page = 0; return body(); }
+  if (d.page) { state.page += +d.page; body(); const w = $('.sw-wrap'); if (w) w.scrollTop = 0; return; }
+  if (d.set) { const [k, v] = d.set.split(':'); return setPref({ [k]: v }); }
+  if (d.unf) return setFilter(d.unf);
+  if (d.mv) { const li = b.closest('li'), to = d.mv < 0 ? li.previousElementSibling : li.nextElementSibling; if (to) { to[d.mv < 0 ? 'before' : 'after'](li); b.focus(); } return; }
+  if (d.cust) {
+    if (d.name && !confirm(`${d.name} ${t('sure')}`)) return;
+    try { await api('/api/admin/customers/' + d.cust, {}); return adminView(); } catch { if (me) adminView(t('fail'), true); return; }
+  }
+  if (d.act === 'logout') location.href = '/cdn-cgi/access/logout';
   if (d.act === 'close') dlg.close();
+  if (d.act === 'cols') colsDialog();
+  if (d.act === 'colreset') { dlg.close(); setPref({ cols: COLS(VIEWS[state.view].sku).filter(c => c !== 'created'), w: {} }); }
   if (d.act === 'showall') { state.stock = false; render(); }
-  if (d.act === 'lang') { lang = lang === 'sv' ? 'en' : 'sv'; try { localStorage.lang = lang; } catch {} if (me) { shell(); render(); } else loginView(); }
+  if (d.act === 'lang') { lang = lang === 'sv' ? 'en' : 'sv'; try { localStorage.lang = lang; } catch {} if (me) render(); else denied(); }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePop(); const s = $('.sw-switch[open]'); if (s) { s.open = false; s.firstElementChild.focus(); } } });
 document.addEventListener('change', e => {
-  const f = e.target.dataset.f; if (!f) return;
-  state[f] = f === 'stock' ? e.target.checked : f === 'disc' ? +e.target.value : e.target.value;
-  state.n = 48; render();
+  const x = e.target, f = x.dataset.f;
+  if (x.dataset.per !== undefined) { state.page = 0; return setPref({ per: +x.value }); }
+  if (f === 'stock') { state.stock = x.checked; state.page = 0; body(); }
+  if (f === 'type' && x.value !== '*') setFilter('type', x.value && { vals: [x.value] });
+  if (f === 'off') setFilter('off', +x.value && { min: +x.value });
 });
 let deb;
 document.addEventListener('input', e => {
-  if (e.target.id !== 'q') return;
+  const x = e.target;
+  if (x.id === 'find' || x.id === 'vfind') {
+    const w = fold(x.value.trim()), box = x.id === 'find' ? $('.sw-cols') : $('.sw-list');
+    box.querySelectorAll('[data-name]').forEach(i => { i.hidden = !i.dataset.name.includes(w); });
+    return box.querySelectorAll('.sw-g').forEach(g => { g.hidden = !g.querySelector('.sw-item:not([hidden])'); });
+  }
+  if (x.id !== 'q') return;
   clearTimeout(deb);
-  deb = setTimeout(() => { state.q = e.target.value.trim(); state.n = 48; if (state.view === 'home' || state.view === 'adm') { if (!state.q) return; state.view = 'all'; } render(); scrollTo(0, 0); }, 80);
+  deb = setTimeout(() => {
+    const q = x.value.trim();
+    if (state.view !== 'home') { state.q = q; state.sort = null; state.page = 0; return body(); }
+    if (q) { go('all', q); const i = $('#q'); i.focus(); i.setSelectionRange(q.length, q.length); }
+  }, 120);
 });
 document.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = e.target, btn = f.querySelector('.btn'); btn.disabled = true;
-  try {
-    if (f.id === 'login') { await api('/api/login', { code: f.code.value }); await start(); }
-    if (f.id === 'add') { const name = f.elements.name.value; const r = await api('/api/admin/customers', { name }); await adminView({ name, code: r.code }); }
-  } catch (x) { if (f.id === 'login') f.querySelector('.err').textContent = t({ code: 'bad', wait: 'wait' }[x.message] || 'fail'); else alert(t('fail')); }
-  btn.disabled = false;
+  const f = e.target, E = f.elements;
+  if (f.id === 'filt') {
+    const c = f.dataset.c, vals = [...f.querySelectorAll('[name=v]:checked')].map(x => x.value), n = k => E[k] && E[k].value !== '' ? +E[k].value : undefined, o = { min: n('min'), max: n('max') };
+    return setFilter(c, vals.length ? { vals } : E.has?.value.trim() ? { has: E.has.value.trim() } : o.min != null || o.max != null ? o : null);
+  }
+  if (f.id === 'cols') { const cols = [...f.querySelectorAll('li')].filter(l => l.querySelector('input').checked).map(l => l.dataset.c); dlg.close(); return setPref({ cols }); }
+  if (f.id !== 'add') return;
+  const email = E.email.value.trim();
+  try { await api('/api/admin/customers', { name: E.name.value, email }); await adminView(`${email} ${t('added')} ${location.host}`); }
+  catch (x) { if (me) adminView(t({ exists: 'exists', form: 'badmail' }[x.message] || 'fail'), true); }
 });
+/* column width: drag the edge, double-click for automatic */
+document.addEventListener('pointerdown', e => {
+  const c = e.target.dataset?.rs; if (!c) return;
+  e.preventDefault();
+  const w = Object.fromEntries([...document.querySelectorAll('.sw-wrap th')].map(x => [x.dataset.c, x.offsetWidth])), x0 = e.clientX, w0 = w[c];
+  const move = m => { w[c] = Math.max(50, w0 + m.clientX - x0); widths(w); };
+  document.addEventListener('pointermove', move);
+  document.addEventListener('pointerup', () => { document.removeEventListener('pointermove', move); if (w[c] !== w0) setPref({ w }); }, { once: true });
+});
+document.addEventListener('dblclick', e => { if (e.target.dataset?.rs) setPref({ w: {} }); });
+let drag;
+document.addEventListener('dragstart', e => { drag = e.target.closest?.('.sw-edit li'); });
+document.addEventListener('dragover', e => { const li = e.target.closest?.('.sw-edit li'); if (!drag || !li) return; e.preventDefault(); if (li !== drag) { const b = li.getBoundingClientRect(); li[e.clientY < b.top + b.height / 2 ? 'before' : 'after'](drag); } });
 start();
