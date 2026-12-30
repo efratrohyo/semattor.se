@@ -1,0 +1,66 @@
+theme,group,market,keyword,now,year_ago
+Brown,Colour,US,brown rug,6600,5400
+Brown,Colour,DE,teppich braun,3600,1900
+Brown,Colour,SE,brun matta,3600,1900
+Beige,Colour,US,beige rug,4400,5400
+Beige,Colour,DE,teppich beige,12100,9900
+Beige,Colour,SE,beige matta,2400,2400
+Grey,Colour,US,grey rug,2400,2900
+Grey,Colour,DE,teppich grau,4400,4400
+Grey,Colour,SE,grå matta,1300,1600
+Green,Colour,US,green rug,12100,9900
+Green,Colour,DE,teppich grün,5400,5400
+Green,Colour,SE,grön matta,3600,3600
+Blue,Colour,US,blue rug,8100,8100
+Blue,Colour,DE,teppich blau,2400,2400
+Blue,Colour,SE,blå matta,1900,1600
+Red,Colour,US,red rug,4400,4400
+Red,Colour,DE,teppich rot,1900,1600
+Red,Colour,SE,röd matta,1900,1900
+Pink,Colour,US,pink rug,9900,9900
+Pink,Colour,DE,teppich rosa,2400,2400
+Pink,Colour,SE,rosa matta,1900,1600
+Rust and terracotta,Colour,US,rust rug,1900,2400
+Rust and terracotta,Colour,DE,teppich terracotta,880,590
+Persian,Style,US,persian rug,14800,14800
+Persian,Style,DE,perserteppich,12100,9900
+Persian,Style,SE,persisk matta,2900,2900
+Oushak,Style,US,oushak rug,4400,2400
+Oriental,Style,SE,orientalisk matta,2400,1900
+Vintage,Style,US,vintage rug,3600,3600
+Vintage,Style,DE,vintage teppich,4400,3600
+Vintage,Style,SE,vintage matta,210,170
+Moroccan and Berber,Style,US,moroccan rug,2900,4400
+Moroccan and Berber,Style,DE,berber teppich,2900,3600
+Moroccan and Berber,Style,SE,marockansk matta,720,720
+Checked,Style,US,checkered rug,8100,9900
+Checked,Style,DE,teppich kariert,1300,1300
+Checked,Style,SE,rutig matta,3600,2900
+Striped,Style,US,striped rug,1900,1900
+Striped,Style,DE,teppich gestreift,720,590
+Striped,Style,SE,randig matta,480,480
+Floral,Style,US,floral rug,4400,3600
+Floral,Style,DE,teppich blumen,720,720
+Abstract,Style,US,abstract rug,2400,3600
+Abstract,Style,DE,teppich abstrakt,590,480
+Scalloped edge,Style,US,scalloped rug,3600,3600
+Wool,Material and type,US,wool rug,9900,8100
+Wool,Material and type,DE,wollteppich,8100,6600
+Wool,Material and type,SE,ullmatta,5400,5400
+Jute,Material and type,US,jute rug,22200,22200
+Jute,Material and type,DE,jute teppich,5400,4400
+Jute,Material and type,SE,jutematta,3600,3600
+High pile,Material and type,US,shag rug,6600,9900
+High pile,Material and type,DE,hochflor teppich,4400,3600
+High pile,Material and type,SE,ryamatta,3600,3600
+Washable,Material and type,US,washable rug,12100,14800
+Washable,Material and type,DE,waschbarer teppich,9900,12100
+Outdoor,Material and type,US,outdoor rug,49500,49500
+Outdoor,Material and type,DE,outdoor teppich,60500,49500
+Outdoor,Material and type,SE,utomhusmatta,5400,5400
+Round,Material and type,US,round rug,9900,9900
+Round,Material and type,DE,teppich rund,8100,9900
+Round,Material and type,SE,rund matta,8100,9900
+Runner,Material and type,US,runner rug,14800,12100
+Runner,Material and type,DE,teppich läufer,5400,5400
+Runner,Material and type,SE,gångmatta,1000,1300

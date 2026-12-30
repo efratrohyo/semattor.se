@@ -65,6 +65,9 @@ def main():
         if namn not in sedda:
             sedda.add(namn)
             nyaste.append(r)
+    if "--list-only" in sys.argv:
+        print(f"{len(rader)} mattor i sajtkartan")
+        return
     detaljer = []
     for r in nyaste[:ANTAL_SIDOR]:
         time.sleep(PAUS)
