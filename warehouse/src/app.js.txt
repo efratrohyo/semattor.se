@@ -6,17 +6,17 @@ const T = {
     saleh: 'Utförsäljning: högst rabatt', toph: 'Mest sålda just nu', typeh: 'Produkter per typ', see: 'Visa alla', st: 'Lagersaldo uppdaterat', stno: 'Lagersaldo saknas just nu', old: 'Saldot är inte direktuppdaterat.',
     type: 'Alla typer', stock: 'Endast i lager', disc: 'Alla rabatter', min: 'Minst', sort: 'Sortering', rel: 'Bäst träff', s_top: 'Mest sålda', s_disc: 'Högst rabatt', s_qty: 'Mest i lager', s_new: 'Nyast', s_name: 'Namn A–Ö',
     hits: 'produkter', none: 'Inga produkter matchar.', showall: 'Visa även slutsålda', pcs: 'st i lager', sizes: 'storlekar', zero: 'Slut i lager', size: 'Storlek', art: 'Artikelnr', qty: 'I lager', rab: 'Rabatt', close: 'Stäng', load: 'Laddar…', topsince: 'Försäljning senaste 90 dagarna, per',
-    name: 'Företagsnamn', add: 'Skapa kund', newcode: 'Ny kod', block: 'Spärra', open: 'Öppna', last: 'Senast inloggad', never: 'Aldrig', blocked: 'Spärrad', codefor: 'Kod till', once: 'Kopiera koden nu. Den visas bara en gång.', sure: 'Den gamla koden slutar fungera. Fortsätta?', mycode: 'Byt min adminkod', nolive: 'Direktuppdatering av lagret är inte påslagen: MAGENTO_TOKEN saknas.', empty: 'Inga kunder ännu.' },
+    name: 'Företagsnamn', add: 'Skapa kund', newcode: 'Ny kod', block: 'Spärra', open: 'Öppna', last: 'Senast inloggad', never: 'Aldrig', blocked: 'Spärrad', codefor: 'Kod till', once: 'Kopiera koden nu. Den visas bara en gång.', sure: 'Den gamla koden slutar fungera. Fortsätta?', mycode: 'Byt min adminkod', nolive: 'Direktuppdatering av lagret är inte påslagen: MAGENTO_TOKEN saknas.', empty: 'Inga kunder ännu.', fetching: 'Produkterna hämtas från butiken. Det tar några minuter första gången.' },
   en: { login: 'Log in', code: 'Your code', bad: 'That code is not right. Check it and try again.', wait: 'Too many attempts. Wait 15 minutes.', fail: 'Something went wrong. Try again.', out: 'Log out', search: 'Search name, type, colour, size or article no.',
     home: 'Overview', all: 'All products', sale: 'Clearance', top: 'Top sellers', adm: 'Customers', kp: 'products in stock', kq: 'pieces in stock', ks: 'products with 40% off or more', kt: 'product types in stock',
     saleh: 'Clearance: biggest discounts', toph: 'Selling best right now', typeh: 'Products by type', see: 'See all', st: 'Stock updated', stno: 'Stock is not available right now', old: 'Stock is not updating live.',
     type: 'All types', stock: 'In stock only', disc: 'Any discount', min: 'At least', sort: 'Sort', rel: 'Best match', s_top: 'Top sellers', s_disc: 'Biggest discount', s_qty: 'Most in stock', s_new: 'Newest', s_name: 'Name A–Z',
     hits: 'products', none: 'No products match.', showall: 'Show sold out too', pcs: 'in stock', sizes: 'sizes', zero: 'Out of stock', size: 'Size', art: 'Article no.', qty: 'In stock', rab: 'Discount', close: 'Close', load: 'Loading…', topsince: 'Sales over the last 90 days, as of',
-    name: 'Company name', add: 'Create customer', newcode: 'New code', block: 'Block', open: 'Unblock', last: 'Last login', never: 'Never', blocked: 'Blocked', codefor: 'Code for', once: 'Copy the code now. It is shown only once.', sure: 'The old code stops working. Continue?', mycode: 'Change my admin code', nolive: 'Live stock is not switched on: MAGENTO_TOKEN is missing.', empty: 'No customers yet.' },
+    name: 'Company name', add: 'Create customer', newcode: 'New code', block: 'Block', open: 'Unblock', last: 'Last login', never: 'Never', blocked: 'Blocked', codefor: 'Code for', once: 'Copy the code now. It is shown only once.', sure: 'The old code stops working. Continue?', mycode: 'Change my admin code', nolive: 'Live stock is not switched on: MAGENTO_TOKEN is missing.', empty: 'No customers yet.', fetching: 'Products are being fetched from the shop. The first time takes a few minutes.' },
 };
 const TYPES_EN = { Ullmatta: 'Wool rug', Ryamatta: 'Shaggy rug', Wiltonmatta: 'Wilton rug', 'Inne-/Utomhusmatta': 'Indoor/outdoor rug', Barnmatta: "Children's rug", Jutematta: 'Jute rug', Badrumsmatta: 'Bath mat', 'Dörrmatta': 'Doormat', 'Pälsmatta': 'Faux fur rug', 'Tvättbar Pälsmatta': 'Washable faux fur rug', 'Tvättbar Barnmatta': "Washable children's rug", 'Maskinvävd Wiltonmatta': 'Machine-woven Wilton rug', Bomullsmatta: 'Cotton rug', 'Tvättbar Bomullsmatta': 'Washable cotton rug', 'Gummerad Matta': 'Rubber-backed rug', Trasmatta: 'Rag rug', Chenillematta: 'Chenille rug', 'Tvättbar Matta': 'Washable rug', 'Barnmatta Mjuk Päls-look': "Children's soft fur-look rug", 'Tvättbar Ryamatta': 'Washable shaggy rug', 'Tvättbar Mjuk Ryamatta': 'Washable soft shaggy rug', 'Mjuk Ryamatta': 'Soft shaggy rug', 'Mjuk Päls-look Matta': 'Soft fur-look rug', Viskosmatta: 'Viscose rug', Plastmatta: 'Plastic rug', 'Modern Matta': 'Modern rug', 'Klassisk Matta': 'Classic rug', 'Patchwork Matta': 'Patchwork rug', 'Ullmatta-look': 'Wool-look rug', Konstsilkesmatta: 'Art silk rug', Kohud: 'Cowhide', Spegel: 'Mirror', 'Tuftad Matta': 'Tufted rug', Sittpuff: 'Pouf', 'Rengöringsmedel': 'Cleaning product', 'Pläd': 'Throw', Halkskydd: 'Anti-slip underlay' };
 let lang = 'sv';
-try { lang = localStorage.lang || (/^(sv|no|nb|da)/.test(navigator.language) ? 'sv' : 'en'); } catch {}
+try { if (localStorage.lang === 'en') lang = 'en'; } catch {} // Swedish for everyone, English only when chosen
 const t = k => T[lang][k];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const num = n => n.toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB');
@@ -82,9 +82,9 @@ function build() {
   const inside = new Set(C.products.flatMap(p => p[6].filter(v => v[0] !== p[0]).map(v => v[1])));
   DB.products = C.products.filter(p => !DB.byId.has(p[0]) && !(p[6][0][0] === p[0] && inside.has(p[6][0][1])) && DB.byId.set(p[0], 1)).map(([id, name, img, tid, col, created, vs]) => {
     const type = C.types[tid] || '', p = { id, name, img, type, created, qty: 0, off: 0, rank: 1e9, words: [...new Set(words([name, col, type, TYPES_EN[type] || '', /matta/i.test(type) ? 'matta' : ''].join(' ').replace(/[-/]/g, ' ')))] };
-    p.v = vs.map(([, sku, size, off]) => {
+    p.v = vs.map(([vid, sku, size, off]) => {
       const qty = S.qty[sku] || 0;
-      p.qty += qty; p.rank = Math.min(p.rank, rank.get(sku) || 1e9);
+      p.qty += qty; p.rank = Math.min(p.rank, rank.get(vid) || 1e9);
       if (qty && off > p.off) p.off = off;
       return { sku, size, off, qty, words: [...words(size), fold(sku), ...fold(size).split(/[^0-9]+/).filter(Boolean)] };
     });
@@ -129,7 +129,7 @@ function results() {
   return r.sort(sorts[state.sort || (state.q ? 'rel' : state.view === 'sale' ? 'disc' : 'top')]);
 }
 const typeCounts = () => { const m = {}; for (const p of DB.products) if (p.qty) m[p.type] = (m[p.type] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
-const status = () => { const old = Date.now() - DB.at > 36e5; return `<p class="st${old ? ' old' : ''}">${DB.at ? `${t('st')} ${when(DB.at)}. ${old ? t('old') : ''}` : t('stno')}</p>`; };
+const status = () => { const old = Date.now() - DB.at > 36e5; return (DB.products.length ? '' : `<p class="st old">${t('fetching')}</p>`) + `<p class="st${old ? ' old' : ''}">${DB.at ? `${t('st')} ${when(DB.at)}. ${old ? t('old') : ''}` : t('stno')}</p>`; };
 
 function shell() {
   document.documentElement.lang = lang;
@@ -199,6 +199,7 @@ async function start() {
   const tick = async () => {
     if (document.hidden || !me) return;
     try { if (await load(false) && state.view !== 'adm') { const y = scrollY; render(); scrollTo(0, y); } } catch {}
+    if (C && !C.products.length) setTimeout(tick, 21e3); // first fill: keep going until the catalogue is there
   };
   timer = setInterval(tick, 60e3);
   if (Date.now() - DB.at > 2 * 60e3) setTimeout(tick, 7e3); // the visit itself started a stock refresh

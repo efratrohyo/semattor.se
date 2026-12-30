@@ -66,11 +66,11 @@ async function syncCatalog(env) {
         body: JSON.stringify({ query: st.page === 1 ? query(1).replace(/}$/, ' customAttributeMetadata(attributes:[{attribute_code:"typ_mattor",entity_type:"4"}]){items{attribute_options{label value}}}}') : query(st.page) }),
         signal: AbortSignal.timeout(25e3),
       });
-      if (!r.ok) throw new Error('catalogue HTTP ' + r.status);
+      if (!r.ok) throw new Error('Katalogen svarade HTTP ' + r.status);
       const txt = await r.text();
-      if (!txt.startsWith('{"data"')) throw new Error('catalogue blocked: ' + txt.replace(/\s+/g, ' ').slice(0, 120));
+      if (!txt.startsWith('{"data"')) throw new Error('Katalogen blockerades: ' + txt.replace(/\s+/g, ' ').slice(0, 120));
       const d = JSON.parse(txt).data, pr = d?.products;
-      if (!pr?.items?.length) throw new Error('catalogue answer was empty');
+      if (!pr?.items?.length) throw new Error('Katalogen gav ett tomt svar');
       const types = d.customAttributeMetadata?.items?.[0]?.attribute_options;
       if (types?.length) await put(env, 'types', JSON.stringify(Object.fromEntries(types.map(o => [o.value, o.label.trim()])))).run();
       const rows = compact(pr.items);
@@ -100,10 +100,10 @@ async function syncStock(env, every) {
     for (let p = 1, total = 1; all.length < total; p++) {
       const r = await fetch(shop(env) + '/rest/V1/inventory/source-items?' + f(0, 'source_code', 'sharespine', 'eq') + f(1, 'quantity', '0', 'gt')
         + 'searchCriteria[sortOrders][0][field]=source_item_id&searchCriteria[sortOrders][0][direction]=ASC&searchCriteria[pageSize]=1000&searchCriteria[currentPage]=' + p + '&fields=items[sku,quantity],total_count', { headers: H, signal: AbortSignal.timeout(25e3) });
-      if (!r.ok) throw new Error('stock HTTP ' + r.status);
+      if (!r.ok) throw new Error('Lagersaldot svarade HTTP ' + r.status);
       const d = await r.json();
       total = d.total_count;
-      if (!d.items?.length) throw new Error('stock answer was incomplete');
+      if (!d.items?.length) throw new Error('Lagersaldot kom inte fram helt');
       all.push(...d.items);
     }
     const known = new Set((await env.DB.prepare("SELECT skus FROM chunks WHERE gen=(SELECT CAST(v AS INTEGER) FROM kv WHERE k='cat_gen')").all()).results.flatMap(r => r.skus.split('\n')));
