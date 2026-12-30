@@ -37,7 +37,7 @@ async function claim(env, k, ms) {
 }
 
 /* ---------- catalogue: the shop's public GraphQL, no key needed ---------- */
-const PER = 100, PAGES_PER_RUN = 4;
+const PER = 100, PAGES_PER_RUN = 2; // small steps: the free plan gives little CPU time per request
 const money = 'price_range{minimum_price{regular_price{value} final_price{value}}}';
 const query = p => `{products(filter:{},sort:{name:ASC},pageSize:${PER},currentPage:${p}){total_count items{id sku name url_key type_id typ_mattor collection_name created_at small_image{url} ${money} ... on ConfigurableProduct{variants{product{id sku name ${money}} attributes{label}}}}}}`;
 const pct = x => {
@@ -57,7 +57,7 @@ export function compact(items) {
   return out;
 }
 async function syncCatalog(env) {
-  if (!await claim(env, 'cat_lock', 2 * MIN)) return;
+  if (!await claim(env, 'cat_lock', 20e3)) return;
   const st = JSON.parse((await get(env, 'cat_state'))?.v || 'null') || { gen: Date.now(), page: 1 };
   try {
     for (let i = 0; i < PAGES_PER_RUN; i++) {
@@ -82,8 +82,8 @@ async function syncCatalog(env) {
         return;
       }
       st.page++;
+      await put(env, 'cat_state', JSON.stringify(st)).run();
     }
-    await put(env, 'cat_state', JSON.stringify(st)).run();
   } catch (e) {
     // Resume from the failed page next time, but never publish half a catalogue.
     await env.DB.batch([put(env, 'cat_state', JSON.stringify(st)), put(env, 'cat_err', String(e?.message || e).slice(0, 200))]);
@@ -91,7 +91,7 @@ async function syncCatalog(env) {
 }
 
 /* ---------- stock: only the "sharespine" source is the real warehouse quantity ---------- */
-async function syncStock(env, every = 4 * MIN) {
+async function syncStock(env, every) {
   if (!env.MAGENTO_TOKEN || !await claim(env, 'stock_lock', every)) return;
   try {
     const H = headers(env, { Authorization: 'Bearer ' + env.MAGENTO_TOKEN });
@@ -112,6 +112,13 @@ async function syncStock(env, every = 4 * MIN) {
     for (const x of all) { const n = Math.floor(+x.quantity || 0); if (n > 0 && known.has(x.sku)) q[x.sku] = n; }
     await env.DB.batch([put(env, 'stock', JSON.stringify(q)), put(env, 'stock_err', '')]);
   } catch (e) { await put(env, 'stock_err', String(e?.message || e).slice(0, 200)).run(); }
+}
+
+// There is no timer: every visit, and every open page once a minute, refreshes what is due.
+async function refresh(env) {
+  const g = await get(env, 'cat_gen'), busy = (await get(env, 'cat_state'))?.v;
+  await syncStock(env, 2 * MIN);
+  if (!g || Date.now() - g.at > 60 * MIN || (busy && busy !== 'null')) await syncCatalog(env);
 }
 
 /* ---------- login ---------- */
@@ -179,7 +186,7 @@ async function admin(req, env, path, body, me) {
 async function route(req, env, ctx) {
   const u = new URL(req.url), path = u.pathname;
   if (req.method === 'GET') {
-    if (path === '/') return file(HTML, 'text/html');
+    if (path === '/') { ctx.waitUntil(refresh(env)); return file(HTML, 'text/html'); }
     if (path === '/app.css') return file(CSS, 'text/css');
     if (path === '/app.js') return file(APP, 'text/javascript');
     if (path === '/robots.txt') return file('User-agent: *\nDisallow: /\n', 'text/plain');
@@ -206,9 +213,9 @@ async function route(req, env, ctx) {
     return J(`{"gen":${+gen},"media":${JSON.stringify(MEDIA)},"types":${t.results[0]?.v || '{}'},"products":[${c.results.map(r => r.v).filter(Boolean).join(',')}]}`, 200, h);
   }
   if (path === '/api/stock') {
-    ctx.waitUntil(syncStock(env, 2 * MIN));
-    const [s, t] = await Promise.all([get(env, 'stock'), get(env, 'top')]);
-    return J(`{"at":${s?.at || 0},"qty":${s?.v || '{}'},"topAt":${t?.at || 0},"top":${t?.v || '[]'}}`);
+    ctx.waitUntil(refresh(env));
+    const [s, t, g] = await Promise.all([get(env, 'stock'), get(env, 'top'), get(env, 'cat_gen')]);
+    return J(`{"gen":${+(g?.v || 0)},"at":${s?.at || 0},"qty":${s?.v || '{}'},"topAt":${t?.at || 0},"top":${t?.v || '[]'}}`);
   }
   if (path.startsWith('/api/admin/')) return me.admin ? admin(req, env, path, body, me) : J({ error: 'forbidden' }, 403);
   return J({ error: 'not found' }, 404);
@@ -217,11 +224,5 @@ async function route(req, env, ctx) {
 export default {
   async fetch(req, env, ctx) {
     try { return await route(req, env, ctx); } catch (e) { console.error(e); return J({ error: 'server' }, 500); }
-  },
-  async scheduled(_, env, ctx) {
-    const g = await get(env, 'cat_gen'), busy = (await get(env, 'cat_state'))?.v;
-    // The catalogue is reread every hour; stock on every run.
-    if (!g || Date.now() - g.at > 60 * MIN || (busy && busy !== 'null')) ctx.waitUntil(syncCatalog(env));
-    ctx.waitUntil(syncStock(env));
   },
 };

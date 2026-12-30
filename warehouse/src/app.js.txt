@@ -98,7 +98,8 @@ function build() {
   for (const p of DB.products) for (const v of p.v) if (v.qty && !seen.has(v.sku)) { seen.add(v.sku); DB.pieces += v.qty; }
 }
 async function load(first) {
-  const [c, s] = await Promise.all([first ? api('/api/catalog') : C, api('/api/stock')]);
+  let [c, s] = await Promise.all([first ? api('/api/catalog') : C, api('/api/stock')]);
+  if (c.gen !== s.gen) c = await api('/api/catalog');
   const same = S && S.at === s.at && S.topAt === s.topAt && C === c;
   C = c; S = s;
   if (!same) build();
@@ -195,10 +196,12 @@ async function start() {
   Object.assign(state, { view: 'home', q: '', type: '', stock: true, disc: 0, sort: '', n: 48 });
   shell(); render();
   clearInterval(timer);
-  timer = setInterval(async () => {
-    if (document.hidden) return;
+  const tick = async () => {
+    if (document.hidden || !me) return;
     try { if (await load(false) && state.view !== 'adm') { const y = scrollY; render(); scrollTo(0, y); } } catch {}
-  }, 60e3);
+  };
+  timer = setInterval(tick, 60e3);
+  if (Date.now() - DB.at > 2 * 60e3) setTimeout(tick, 7e3); // the visit itself started a stock refresh
 }
 
 /* ---------- events ---------- */
