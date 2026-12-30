@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Semattor Warehouse</title><link rel="stylesheet" href="/app.css"></head>
+<body><div id="app"></div><dialog id="dlg"></dialog><noscript>JavaScript krävs / is required.</noscript><script src="/app.js"></script></body></html>

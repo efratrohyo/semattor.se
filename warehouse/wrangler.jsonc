@@ -1,0 +1,11 @@
+{
+  "name": "warehouse-semattor",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }],
+  // Secrets (set in Cloudflare, never here): PEPPER, MAGENTO_TOKEN, API_GATE
+  "d1_databases": [{ "binding": "DB", "database_name": "warehouse-semattor", "database_id": "9c2cb519-6f2b-4d73-aa9c-2d68e7ec15a9" }]
+}

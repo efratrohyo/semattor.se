@@ -1,0 +1,246 @@
+'use strict';
+/* ---------- language ---------- */
+const T = {
+  sv: { login: 'Logga in', code: 'Din kod', bad: 'Koden stämmer inte. Kontrollera och försök igen.', wait: 'För många försök. Vänta 15 minuter.', fail: 'Något gick fel. Försök igen.', out: 'Logga ut', search: 'Sök namn, typ, färg, storlek eller artikelnr',
+    home: 'Översikt', all: 'Alla produkter', sale: 'Utförsäljning', top: 'Topplista', adm: 'Kunder', kp: 'produkter i lager', kq: 'stycken i lager', ks: 'produkter med minst 40 % rabatt', kt: 'produkttyper i lager',
+    saleh: 'Utförsäljning: högst rabatt', toph: 'Mest sålda just nu', typeh: 'Produkter per typ', see: 'Visa alla', st: 'Lagersaldo uppdaterat', stno: 'Lagersaldo saknas just nu', old: 'Saldot är inte direktuppdaterat.',
+    type: 'Alla typer', stock: 'Endast i lager', disc: 'Alla rabatter', min: 'Minst', sort: 'Sortering', rel: 'Bäst träff', s_top: 'Mest sålda', s_disc: 'Högst rabatt', s_qty: 'Mest i lager', s_new: 'Nyast', s_name: 'Namn A–Ö',
+    hits: 'produkter', none: 'Inga produkter matchar.', showall: 'Visa även slutsålda', pcs: 'st i lager', sizes: 'storlekar', zero: 'Slut i lager', size: 'Storlek', art: 'Artikelnr', qty: 'I lager', rab: 'Rabatt', close: 'Stäng', load: 'Laddar…', topsince: 'Försäljning senaste 90 dagarna, per',
+    name: 'Företagsnamn', add: 'Skapa kund', newcode: 'Ny kod', block: 'Spärra', open: 'Öppna', last: 'Senast inloggad', never: 'Aldrig', blocked: 'Spärrad', codefor: 'Kod till', once: 'Kopiera koden nu. Den visas bara en gång.', sure: 'Den gamla koden slutar fungera. Fortsätta?', mycode: 'Byt min adminkod', nolive: 'Direktuppdatering av lagret är inte påslagen: MAGENTO_TOKEN saknas.', empty: 'Inga kunder ännu.' },
+  en: { login: 'Log in', code: 'Your code', bad: 'That code is not right. Check it and try again.', wait: 'Too many attempts. Wait 15 minutes.', fail: 'Something went wrong. Try again.', out: 'Log out', search: 'Search name, type, colour, size or article no.',
+    home: 'Overview', all: 'All products', sale: 'Clearance', top: 'Top sellers', adm: 'Customers', kp: 'products in stock', kq: 'pieces in stock', ks: 'products with 40% off or more', kt: 'product types in stock',
+    saleh: 'Clearance: biggest discounts', toph: 'Selling best right now', typeh: 'Products by type', see: 'See all', st: 'Stock updated', stno: 'Stock is not available right now', old: 'Stock is not updating live.',
+    type: 'All types', stock: 'In stock only', disc: 'Any discount', min: 'At least', sort: 'Sort', rel: 'Best match', s_top: 'Top sellers', s_disc: 'Biggest discount', s_qty: 'Most in stock', s_new: 'Newest', s_name: 'Name A–Z',
+    hits: 'products', none: 'No products match.', showall: 'Show sold out too', pcs: 'in stock', sizes: 'sizes', zero: 'Out of stock', size: 'Size', art: 'Article no.', qty: 'In stock', rab: 'Discount', close: 'Close', load: 'Loading…', topsince: 'Sales over the last 90 days, as of',
+    name: 'Company name', add: 'Create customer', newcode: 'New code', block: 'Block', open: 'Unblock', last: 'Last login', never: 'Never', blocked: 'Blocked', codefor: 'Code for', once: 'Copy the code now. It is shown only once.', sure: 'The old code stops working. Continue?', mycode: 'Change my admin code', nolive: 'Live stock is not switched on: MAGENTO_TOKEN is missing.', empty: 'No customers yet.' },
+};
+const TYPES_EN = { Ullmatta: 'Wool rug', Ryamatta: 'Shaggy rug', Wiltonmatta: 'Wilton rug', 'Inne-/Utomhusmatta': 'Indoor/outdoor rug', Barnmatta: "Children's rug", Jutematta: 'Jute rug', Badrumsmatta: 'Bath mat', 'Dörrmatta': 'Doormat', 'Pälsmatta': 'Faux fur rug', 'Tvättbar Pälsmatta': 'Washable faux fur rug', 'Tvättbar Barnmatta': "Washable children's rug", 'Maskinvävd Wiltonmatta': 'Machine-woven Wilton rug', Bomullsmatta: 'Cotton rug', 'Tvättbar Bomullsmatta': 'Washable cotton rug', 'Gummerad Matta': 'Rubber-backed rug', Trasmatta: 'Rag rug', Chenillematta: 'Chenille rug', 'Tvättbar Matta': 'Washable rug', 'Barnmatta Mjuk Päls-look': "Children's soft fur-look rug", 'Tvättbar Ryamatta': 'Washable shaggy rug', 'Tvättbar Mjuk Ryamatta': 'Washable soft shaggy rug', 'Mjuk Ryamatta': 'Soft shaggy rug', 'Mjuk Päls-look Matta': 'Soft fur-look rug', Viskosmatta: 'Viscose rug', Plastmatta: 'Plastic rug', 'Modern Matta': 'Modern rug', 'Klassisk Matta': 'Classic rug', 'Patchwork Matta': 'Patchwork rug', 'Ullmatta-look': 'Wool-look rug', Konstsilkesmatta: 'Art silk rug', Kohud: 'Cowhide', Spegel: 'Mirror', 'Tuftad Matta': 'Tufted rug', Sittpuff: 'Pouf', 'Rengöringsmedel': 'Cleaning product', 'Pläd': 'Throw', Halkskydd: 'Anti-slip underlay' };
+let lang = 'sv';
+try { lang = localStorage.lang || (/^(sv|no|nb|da)/.test(navigator.language) ? 'sv' : 'en'); } catch {}
+const t = k => T[lang][k];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = n => n.toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB');
+const when = ms => new Date(ms).toLocaleString(lang === 'sv' ? 'sv-SE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+const $ = s => document.querySelector(s);
+const app = $('#app'), dlg = $('#dlg');
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { if (r.status === 401 && path !== '/api/login' && me) { me = null; dlg.close(); loginView(); } throw Object.assign(new Error(d.error || 'server'), { status: r.status }); }
+  return d;
+}
+
+/* ---------- search ---------- */
+const fold = s => String(s).toLowerCase().replace(/(\d)\s*[x×*]\s*(?=\d)/g, '$1x').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const words = s => fold(s).split(/[^a-z0-9-]+/).filter(w => w && w !== 'cm' && w !== '-');
+const SYN = { wool: 'ull', woolen: 'ull', washable: 'tvattbar', round: 'rund', runner: 'gangmatta', grey: 'gra', gray: 'gra', black: 'svart', white: 'vit', brown: 'brun', green: 'gron', blue: 'bla', red: 'rod', pink: 'rosa', yellow: 'gul', kids: 'barn', children: 'barn', door: 'dorr', doormat: 'dorrmatta', outdoor: 'utomhus', bathroom: 'badrum', bath: 'badrum', fur: 'pals', cotton: 'bomull', rug: 'matta', rugs: 'matta', carpet: 'matta', carpets: 'matta', mattor: 'matta', shaggy: 'rya', square: 'kvadrat', cowhide: 'kohud', mirror: 'spegel', light: 'ljus', dark: 'mork' };
+// 4 whole word, 3 start of word, 2 end of word (Ullmatta, Ljusgrå), 1 inside a word
+function hit(list, w) {
+  let s = 0;
+  for (const x of list) { if (x === w) return 4; if (x.startsWith(w)) s = Math.max(s, 3); else if (s < 2 && w.length > 2 && x.endsWith(w)) s = 2; else if (!s && w.length > 3 && x.includes(w)) s = 1; }
+  return s;
+}
+function near(a, b) { // at most one typing error
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  const A = a.slice(i), B = b.slice(i);
+  return A.slice(1) === B.slice(1) || A === B.slice(1) || A.slice(1) === B || (A[0] === B[1] && A[1] === B[0] && A.slice(2) === B.slice(2));
+}
+function search(raw) {
+  let q = words(raw).map(w => SYN[w] || w);
+  if (!q.length) return null;
+  q = q.map(w => {
+    if (w.length < 4 || /\d/.test(w) || DB.vocab.some(v => v.includes(w))) return w;
+    return DB.vocab.find(v => near(v, w)) || w;
+  });
+  const out = [];
+  for (const p of DB.products) {
+    let score = 0; const rest = [];
+    let ok = true;
+    for (const w of q) { const s = hit(p.words, w); if (s) score += s; else rest.push(w); }
+    // What the product itself does not match must all match one and the same size or article number.
+    let sizes = null;
+    if (rest.length) {
+      sizes = p.v.filter(v => rest.every(w => hit(v.words, w) >= 3));
+      ok = sizes.length > 0; score += 4 * rest.length;
+    }
+    if (!ok) continue;
+    if (/look/i.test(p.type) && !q.includes('look')) score -= 1.5;
+    out.push({ p, score, sizes });
+  }
+  return out;
+}
+
+/* ---------- data ---------- */
+const DB = { products: [], vocab: [], byId: new Map(), at: 0, topAt: 0 };
+let me = null, C = null, S = null, timer;
+function build() {
+  const rank = new Map(S.top.map((s, i) => [s, i + 1])), seen = new Set(), vocab = new Set();
+  DB.at = S.at; DB.topAt = S.topAt; DB.byId.clear();
+  // A size that is also sold as a product of its own is shown once, under the product with all sizes.
+  const inside = new Set(C.products.flatMap(p => p[6].filter(v => v[0] !== p[0]).map(v => v[1])));
+  DB.products = C.products.filter(p => !DB.byId.has(p[0]) && !(p[6][0][0] === p[0] && inside.has(p[6][0][1])) && DB.byId.set(p[0], 1)).map(([id, name, img, tid, col, created, vs]) => {
+    const type = C.types[tid] || '', p = { id, name, img, type, created, qty: 0, off: 0, rank: 1e9, words: [...new Set(words([name, col, type, TYPES_EN[type] || '', /matta/i.test(type) ? 'matta' : ''].join(' ').replace(/[-/]/g, ' ')))] };
+    p.v = vs.map(([, sku, size, off]) => {
+      const qty = S.qty[sku] || 0;
+      p.qty += qty; p.rank = Math.min(p.rank, rank.get(sku) || 1e9);
+      if (qty && off > p.off) p.off = off;
+      return { sku, size, off, qty, words: [...words(size), fold(sku), ...fold(size).split(/[^0-9]+/).filter(Boolean)] };
+    });
+    if (!p.qty) p.off = Math.max(...p.v.map(v => v.off));
+    p.words.forEach(w => vocab.add(w)); DB.byId.set(id, p);
+    return p;
+  });
+  DB.vocab = [...vocab];
+  // The same article can belong to two products (for example two shapes): count its pieces once.
+  DB.pieces = 0;
+  for (const p of DB.products) for (const v of p.v) if (v.qty && !seen.has(v.sku)) { seen.add(v.sku); DB.pieces += v.qty; }
+}
+async function load(first) {
+  const [c, s] = await Promise.all([first ? api('/api/catalog') : C, api('/api/stock')]);
+  const same = S && S.at === s.at && S.topAt === s.topAt && C === c;
+  C = c; S = s;
+  if (!same) build();
+  return !same;
+}
+
+/* ---------- views ---------- */
+const typeName = s => (lang === 'en' && TYPES_EN[s]) || s;
+const state = { view: 'home', q: '', type: '', stock: true, disc: 0, sort: '', n: 48 };
+const stockText = q => q ? `<span class="q${q < 5 ? ' low' : ''}">${num(q)} ${t('pcs')}</span>` : `<span class="q no">${t('zero')}</span>`;
+function card(p, sizes) {
+  const v = sizes || p.v, qty = v.reduce((a, x) => a + x.qty, 0), off = sizes ? Math.max(...v.map(x => x.off)) : p.off;
+  return `<button class="card" data-id="${p.id}"><span class="pic">${p.img ? `<img loading="lazy" decoding="async" alt="" src="${esc(C.media + p.img)}">` : ''}${off ? `<span class="off">−${off} %</span>` : ''}${p.rank <= 100 ? `<span class="top">Top 100</span>` : ''}</span>
+<span class="txt"><b>${esc(p.name)}</b><small>${esc([typeName(p.type), sizes ? v.slice(0, 2).map(x => x.size).join(', ') : v.length > 1 ? v.length + ' ' + t('sizes') : v[0].size].filter(Boolean).join(' · '))}</small>${stockText(qty)}</span></button>`;
+}
+const sorts = {
+  top: (a, b) => a.p.rank - b.p.rank || b.p.qty - a.p.qty, disc: (a, b) => b.p.off - a.p.off || b.p.qty - a.p.qty,
+  qty: (a, b) => b.p.qty - a.p.qty, new: (a, b) => b.p.created.localeCompare(a.p.created), name: (a, b) => a.p.name.localeCompare(b.p.name, 'sv'),
+  rel: (a, b) => b.score - a.score || (b.p.qty > 0) - (a.p.qty > 0) || a.p.rank - b.p.rank || b.p.qty - a.p.qty,
+};
+function results() {
+  let r = search(state.q) || DB.products.map(p => ({ p, score: 0, sizes: null }));
+  if (state.type) r = r.filter(x => x.p.type === state.type);
+  if (state.stock) r = r.filter(x => (x.sizes ? x.sizes.some(v => v.qty) : x.p.qty));
+  if (state.disc) r = r.filter(x => x.p.off >= state.disc);
+  if (state.view === 'top') r = r.filter(x => x.p.rank < 1e9);
+  return r.sort(sorts[state.sort || (state.q ? 'rel' : state.view === 'sale' ? 'disc' : 'top')]);
+}
+const typeCounts = () => { const m = {}; for (const p of DB.products) if (p.qty) m[p.type] = (m[p.type] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+const status = () => { const old = Date.now() - DB.at > 36e5; return `<p class="st${old ? ' old' : ''}">${DB.at ? `${t('st')} ${when(DB.at)}. ${old ? t('old') : ''}` : t('stno')}</p>`; };
+
+function shell() {
+  document.documentElement.lang = lang;
+  app.innerHTML = `<header><div class="bar"><span class="brand">Semattor Warehouse</span><input id="q" type="search" autocomplete="off" placeholder="${t('search')}" aria-label="${t('search')}" value="${esc(state.q)}">
+<span class="who"><span>${esc(me.name)}</span><button class="lnk" data-act="lang">${lang === 'sv' ? 'English' : 'Svenska'}</button><button class="lnk" data-act="logout">${t('out')}</button></span></div>
+<nav>${['home', 'all', 'sale', 'top', ...(me.admin ? ['adm'] : [])].map(v => `<button data-view="${v}">${t(v)}</button>`).join('')}</nav></header><main id="main"></main>`;
+}
+function render() {
+  document.querySelectorAll('nav button').forEach(b => b.dataset.view === state.view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (state.view === 'home') home(); else if (state.view === 'adm') adminView(); else list();
+}
+function home() {
+  const inS = DB.products.filter(p => p.qty), row = (r, n = 6) => `<div class="grid six">${r.slice(0, n).map(x => card(x.p)).join('')}</div>`, w = inS.map(p => ({ p }));
+  const sec = (h, v) => `<div class="sec"><h2>${t(h)}</h2>${v ? `<button class="lnk" data-view="${v}">${t('see')}</button>` : ''}</div>`;
+  const tc = typeCounts();
+  $('#main').innerHTML = status() + `<div class="kpi"><div><b>${num(inS.length)}</b><span>${t('kp')}</span></div><div><b>${num(DB.pieces)}</b><span>${t('kq')}</span></div><div><b>${num(inS.filter(p => p.off >= 40).length)}</b><span>${t('ks')}</span></div><div><b>${tc.length}</b><span>${t('kt')}</span></div></div>`
+    + sec('typeh') + `<div class="types">${tc.map(([k, n]) => `<button data-type="${esc(k)}">${esc(typeName(k))}<i>${n}</i></button>`).join('')}</div>`
+    + sec('saleh', 'sale') + row([...w].filter(x => x.p.off).sort(sorts.disc))
+    + sec('toph', 'top') + row([...w].filter(x => x.p.rank < 1e9).sort(sorts.top));
+}
+function list() {
+  const r = results(), opt = (v, l, cur) => `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(l)}</option>`;
+  const types = [...new Set(DB.products.map(p => p.type))].sort((a, b) => typeName(a).localeCompare(typeName(b), 'sv'));
+  $('#main').innerHTML = status() + `<div class="flt"><select data-f="type" aria-label="${t('type')}">${opt('', t('type'), state.type)}${types.map(x => opt(x, typeName(x), state.type)).join('')}</select>
+<select data-f="disc" aria-label="${t('rab')}">${opt(0, t('disc'), state.disc)}${[20, 30, 40, 50, 60, 70].map(x => opt(x, `${t('min')} ${x} %`, state.disc)).join('')}</select>
+<select data-f="sort" aria-label="${t('sort')}">${opt('', t('sort'), state.sort)}${(state.q ? ['rel'] : []).concat(['top', 'disc', 'qty', 'new', 'name']).map(x => opt(x, t(x === 'rel' ? 'rel' : 's_' + x), state.sort)).join('')}</select>
+<label><input type="checkbox" data-f="stock"${state.stock ? ' checked' : ''}> ${t('stock')}</label><strong>${num(r.length)} ${t('hits')}</strong></div>`
+    + (state.view === 'top' && DB.topAt ? `<p class="st">${t('topsince')} ${when(DB.topAt)}</p>` : '')
+    + (r.length ? `<div class="grid" id="g"></div><div id="more"></div>` : `<div class="none"><p>${t('none')}</p>${state.stock ? `<button class="btn l" data-act="showall">${t('showall')}</button>` : ''}</div>`);
+  if (!r.length) return;
+  let n = 0; const add = to => { $('#g').insertAdjacentHTML('beforeend', r.slice(n, to).map(x => card(x.p, x.sizes)).join('')); n = Math.min(to, r.length); state.n = n; };
+  add(Math.max(48, state.n));
+  io.disconnect(); more = () => { if (n < r.length) { add(n + 48); return true; } }; io.observe($('#more'));
+}
+let more = null;
+const io = new IntersectionObserver(e => { if (e[0].isIntersecting && more?.()) { io.unobserve(e[0].target); io.observe(e[0].target); } }, { rootMargin: '900px' });
+function detail(id) {
+  const p = DB.byId.get(id); if (!p) return;
+  const hits = new Set((state.q && state.view !== 'home' && search(state.q)?.find(x => x.p === p)?.sizes || []).map(v => v.sku));
+  dlg.innerHTML = `<div class="det"><div>${p.img ? `<img alt="${esc(p.name)}" src="${esc(C.media + p.img)}">` : ''}</div><div><header><div><h2>${esc(p.name)}</h2><small>${esc(typeName(p.type))}</small></div><button class="x" data-act="close" aria-label="${t('close')}">×</button></header>
+<div class="tw"><table><thead><tr><th>${t('size')}</th><th>${t('art')}</th><th class="n">${t('rab')}</th><th class="n">${t('qty')}</th></tr></thead><tbody>${p.v.map(v => `<tr class="${hits.has(v.sku) ? 'hit' : ''}${v.qty ? '' : ' zero'}"><td>${esc(v.size || '–')}</td><td>${esc(v.sku)}</td><td class="n">${v.off ? v.off + ' %' : '–'}</td><td class="n">${num(v.qty)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+async function adminView(code) {
+  let d; try { d = await api('/api/admin/customers'); } catch { if (me) $('#main').textContent = t('fail'); return; }
+  if (state.view !== 'adm') return;
+  const errs = [d.sync.cat_err?.v, d.sync.stock_err?.v].filter(Boolean);
+  $('#main').innerHTML = `<h1>${t('adm')}</h1>${d.live ? '' : `<p class="st old">${t('nolive')}</p>`}${errs.map(e => `<p class="st old">${esc(e)}</p>`).join('')}
+${code ? `<div class="code" role="status">${t('codefor')} ${esc(code.name)}<br><strong>${esc(code.code)}</strong><br>${t('once')}</div>` : ''}
+<form class="add" id="add"><input name="name" required maxlength="80" placeholder="${t('name')}" aria-label="${t('name')}"><button class="btn">${t('add')}</button></form>
+${d.customers.length ? `<div class="tw"><table><thead><tr><th>${t('name')}</th><th>${t('last')}</th><th></th></tr></thead><tbody>${d.customers.map(c => `<tr><td>${esc(c.name)}${c.active ? '' : ` (${t('blocked')})`}</td><td>${c.last_login ? when(c.last_login) : t('never')}</td><td class="n"><button class="lnk" data-cust="${c.id}/code" data-name="${esc(c.name)}">${t('newcode')}</button> <button class="lnk" data-cust="${c.id}/${c.active ? 'block' : 'open'}">${t(c.active ? 'block' : 'open')}</button></td></tr>`).join('')}</tbody></table></div>` : `<p>${t('empty')}</p>`}
+<p><button class="lnk" data-act="mycode">${t('mycode')}</button></p>`;
+}
+function loginView(msg = '') {
+  clearInterval(timer); io.disconnect(); C = S = null; DB.products = []; DB.byId.clear();
+  document.documentElement.lang = lang;
+  app.innerHTML = `<div class="login"><form id="login"><h1>Semattor Warehouse</h1><label for="code">${t('code')}</label><input id="code" name="code" required autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"><p class="err" role="alert">${msg}</p><button class="btn">${t('login')}</button><button type="button" class="lnk" data-act="lang">${lang === 'sv' ? 'English' : 'Svenska'}</button></form></div>`;
+  $('#code').focus();
+}
+async function start() {
+  app.innerHTML = `<div class="login">${t('load')}</div>`;
+  try { me = await api('/api/me'); } catch (e) { return loginView(e.status === 401 ? '' : t('fail')); }
+  try { await load(true); } catch { if (me) loginView(t('fail')); return; }
+  Object.assign(state, { view: 'home', q: '', type: '', stock: true, disc: 0, sort: '', n: 48 });
+  shell(); render();
+  clearInterval(timer);
+  timer = setInterval(async () => {
+    if (document.hidden) return;
+    try { if (await load(false) && state.view !== 'adm') { const y = scrollY; render(); scrollTo(0, y); } } catch {}
+  }, 60e3);
+}
+
+/* ---------- events ---------- */
+const go = (view, o = {}) => { Object.assign(state, { view, type: '', disc: 0, sort: '', n: 48 }, o); render(); scrollTo(0, 0); };
+document.addEventListener('click', async e => {
+  if (e.target === dlg) return dlg.close();
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.id) return detail(+d.id);
+  if (d.view) { state.q = ''; $('#q').value = ''; return go(d.view); }
+  if (d.type !== undefined) return go('all', { type: d.type });
+  try {
+    if (d.cust) {
+      if (d.cust.endsWith('/code') && !confirm(t('sure'))) return;
+      const r = await api('/api/admin/customers/' + d.cust, {});
+      return adminView(r.code && { name: d.name, code: r.code });
+    }
+    if (d.act === 'mycode') { if (!confirm(t('sure'))) return; const r = await api('/api/admin/code', {}); return adminView({ name: 'admin', code: r.code }); }
+    if (d.act === 'logout') { await api('/api/logout', {}); me = null; loginView(); }
+  } catch { if (me) alert(t('fail')); }
+  if (d.act === 'close') dlg.close();
+  if (d.act === 'showall') { state.stock = false; render(); }
+  if (d.act === 'lang') { lang = lang === 'sv' ? 'en' : 'sv'; try { localStorage.lang = lang; } catch {} if (me) { shell(); render(); } else loginView(); }
+});
+document.addEventListener('change', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  state[f] = f === 'stock' ? e.target.checked : f === 'disc' ? +e.target.value : e.target.value;
+  state.n = 48; render();
+});
+let deb;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'q') return;
+  clearTimeout(deb);
+  deb = setTimeout(() => { state.q = e.target.value.trim(); state.n = 48; if (state.view === 'home' || state.view === 'adm') { if (!state.q) return; state.view = 'all'; } render(); scrollTo(0, 0); }, 80);
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector('.btn'); btn.disabled = true;
+  try {
+    if (f.id === 'login') { await api('/api/login', { code: f.code.value }); await start(); }
+    if (f.id === 'add') { const name = f.elements.name.value; const r = await api('/api/admin/customers', { name }); await adminView({ name, code: r.code }); }
+  } catch (x) { if (f.id === 'login') f.querySelector('.err').textContent = t({ code: 'bad', wait: 'wait' }[x.message] || 'fail'); else alert(t('fail')); }
+  btn.disabled = false;
+});
+start();
